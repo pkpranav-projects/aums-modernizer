@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AUMS Modernizer",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "A clearer, keyboard-friendly layout for Amrita Coimbatore AUMS and its Sakai course pages.",
   "permissions": ["storage", "downloads"],
   "background": { "service_worker": "downloads-worker.js" },
@@ -11,6 +11,12 @@
     "default_popup": "popup.html"
   },
   "content_scripts": [
+    {
+      "matches": ["https://aumscb.amrita.edu/cas/login*"],
+      "css": ["login.css"],
+      "js": ["login-theme.js"],
+      "run_at": "document_start"
+    },
     {
       "matches": [
         "https://aumscb.amrita.edu/aums/Jsp/*"
