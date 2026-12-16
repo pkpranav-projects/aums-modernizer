@@ -11,6 +11,7 @@
   const courseSelector = '#topnav li.Mrphs-sitesNav__menuitem a.link-container[title], #selectSiteModal .fav-sites-entry a[title][href]';
   const replacedLabels = new Map();
   const tableRegions = new Set();
+  const sidebarControls = new Map();
   let enabled = true;
   let finder;
   let observer;
@@ -38,9 +39,10 @@
       return 'report';
     }
     if (path.startsWith('/aums/Jsp/') && window !== window.top &&
-        document.querySelector('.portlet #ir-generated-fieldset')) return 'jsp';
+        document.querySelector('.portlet #ir-generated-fieldset, body.bodyBg .portlet.light.bordered')) return 'jsp';
     if (path.startsWith('/portal/') && document.querySelector('form#showForm table') &&
         document.querySelector('form#showForm input[name="collectionId"]')) return 'resources';
+    if (path.startsWith('/portal/') && document.querySelector('body.Mrphs-container[class*="Mrphs-sakai-"] .portletBody')) return 'tool';
     if (/^\/portal\/(?:tool|tool-reset|directtool)\/[^/]+(?:\/|$)/.test(path) &&
         document.querySelector('.portletBody, body.Mrphs-portal .Mrphs-toolBody')) return 'tool';
     const accountMenu = document.querySelector(
@@ -181,10 +183,42 @@
     }
   }
 
+  function labelSidebarControl(node, attributes) {
+    if (!node || sidebarControls.has(node)) return;
+    const added = {};
+    for (const [attribute, value] of Object.entries(attributes)) {
+      if (node.hasAttribute(attribute)) continue;
+      node.setAttribute(attribute, value);
+      added[attribute] = value;
+    }
+    sidebarControls.set(node, added);
+  }
+
+  function activateSidebarToggle(event) {
+    if (event.defaultPrevented || event.repeat || !['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    event.currentTarget.click();
+  }
+
+  function updateSidebar() {
+    const toggle = document.querySelector('#navbar-menu div.sidebar-toggler');
+    labelSidebarControl(toggle, { role: 'button', tabindex: '0', 'aria-label': 'Toggle AUMS sidebar' });
+    toggle?.addEventListener('keydown', activateSidebarToggle);
+    const search = document.querySelector('#frmSidebarSearch .submit');
+    if (search && !tidy(search.textContent)) labelSidebarControl(search, { 'aria-label': 'Search AUMS menus' });
+  }
+
   function restore() {
     delete root.dataset.aumsModernizer;
     removeFinder();
     globalThis.AumsResources?.restore();
+    for (const [node, attributes] of sidebarControls) {
+      node.removeEventListener('keydown', activateSidebarToggle);
+      for (const [name, value] of Object.entries(attributes)) {
+        if (node.getAttribute(name) === value) node.removeAttribute(name);
+      }
+    }
+    sidebarControls.clear();
     for (const [link, label] of replacedLabels) restoreLabel(link, label);
     for (const region of tableRegions) {
       region.classList.remove('aums-modernizer-table-region');
@@ -205,6 +239,7 @@
     }
     if (root.dataset.aumsModernizer && root.dataset.aumsModernizer !== type) restore();
     root.dataset.aumsModernizer = type;
+    if (type === 'shell') updateSidebar();
     if (type === 'home' || type === 'course' || type === 'resources') {
       updateFinder(updateCourses());
     }

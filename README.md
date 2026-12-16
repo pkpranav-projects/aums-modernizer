@@ -15,9 +15,9 @@ Open **AUMS Modernizer** from Chrome's Extensions menu to switch between the mod
 
 | Page | Changes |
 | --- | --- |
-| AUMS shell and supported inner forms | A light Main/LMS sidebar, matching Favorites and search controls, clearer focus, and consistent form styling |
+| AUMS shell and supported inner forms | Main/LMS tabs fitted to the native collapsed and expanded sidebar, matching Favorites and search controls, and a keyboard-operable sidebar toggle |
 | Sakai dashboard and course pages | Full-width course search and consistent course names, selected cards, tool menus and dropdowns |
-| Embedded Sakai tools | Shared headings, action buttons, tables and informational messages on supported course tools such as Assignments |
+| Embedded Sakai tools | Shared headings, breadcrumbs, action buttons, tables and banners across supported course tools and dashboard widgets |
 | Sakai Resources | Filename search, selection checkboxes, Download selected, Download all files, and clearer links and table rows |
 | Published marks, grades and registration report | Restyled original tables with keyboard-accessible horizontal scrolling where the table has a dedicated container |
 

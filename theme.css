@@ -250,6 +250,225 @@ html[data-aums-modernizer] :is(.Mrphs-toolBody, .portletBody, .portlet)
   border-color: var(--aum-rule);
 }
 
+/* The live Coimbatore shell keeps a 45px collapsed rail and a 235px open rail. */
+html[data-aums-modernizer="shell"] #navbar-menu {
+  box-sizing: border-box;
+  background: var(--aum-nav) !important;
+  border-block-end: 1px solid var(--aum-rule);
+}
+
+html[data-aums-modernizer="shell"] #navbar-menu :is(.tab-content, .page-quick-sidebar-alerts-list, #menuSearch, .sidebar-toggler-wrapper) {
+  background: var(--aum-nav) !important;
+}
+
+html[data-aums-modernizer="shell"] #navbar-menu .sidebar-toggler-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+html[data-aums-modernizer="shell"] #navbar-menu .sidebar-toggler {
+  margin: 0 !important;
+  min-height: 30px;
+  cursor: pointer;
+  opacity: 1;
+}
+
+html[data-aums-modernizer="shell"] #menuTabId {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 5px;
+  border-block-end: 1px solid var(--aum-rule);
+}
+
+html[data-aums-modernizer="shell"] #menuTabId > li {
+  float: none !important;
+  width: auto !important;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+html[data-aums-modernizer="shell"] #menuTabId::before,
+html[data-aums-modernizer="shell"] #menuTabId::after {
+  display: none;
+}
+
+html[data-aums-modernizer="shell"] #menuTabId > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0;
+  min-height: 38px;
+  margin: 0 !important;
+  padding: 4px 6px !important;
+  text-align: center;
+}
+
+html[data-aums-modernizer="shell"] #menuTabId > li > a:focus-visible,
+html[data-aums-modernizer="shell"] #menuSearch .submit:focus-visible {
+  outline-offset: -2px;
+}
+
+html[data-aums-modernizer="shell"] body.page-sidebar-closed #menuTabId {
+  grid-template-columns: 1fr;
+  padding-inline: 3px;
+}
+
+html[data-aums-modernizer="shell"] body.page-sidebar-closed #menuTabId > li > a {
+  flex-direction: column;
+  gap: 3px;
+  min-height: 41px;
+  padding: 4px 1px !important;
+  line-height: 1.1;
+  font-size: 10px;
+}
+
+html[data-aums-modernizer="shell"] #menuTabId > li > a > i {
+  margin: 0 !important;
+}
+
+html[data-aums-modernizer="shell"] body.page-sidebar-closed #menuTabId > li > a > .title {
+  display: inline !important;
+}
+
+html[data-aums-modernizer="shell"] #navbar-menu li.heading {
+  color: var(--aum-muted) !important;
+}
+
+html[data-aums-modernizer="shell"] #menuSearch #frmSidebarSearch:not(.open) {
+  width: auto !important;
+  margin: 6px 8px !important;
+}
+
+html[data-aums-modernizer="shell"] #frmSidebarSearch .input-group.search-box {
+  width: 100%;
+  margin: 0;
+}
+
+html[data-aums-modernizer="shell"] #frmSidebarSearch :is(#searchMagnifierIcon, .search-box-close-icon) {
+  color: var(--aum-accent) !important;
+}
+
+html[data-aums-modernizer="shell"] #frmSidebarSearch .submit {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 32px;
+  min-height: 32px;
+  margin: 0;
+}
+
+html[data-aums-modernizer="shell"] body.page-sidebar-closed #menuSearch #frmSidebarSearch:not(.open) {
+  margin-inline: 4px !important;
+}
+
+html[data-aums-modernizer="shell"] #navbar-menu .sub-menu {
+  border-color: var(--aum-rule) !important;
+}
+
+/* Sakai's natural menus also appear outside the dashboard and inside tool frames. */
+html[data-aums-modernizer] .Mrphs-sitesNav__submenu {
+  background: var(--aum-paper) !important;
+  border: 1px solid var(--aum-rule) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-sitesNav__submenuitem-link, .Mrphs-toolsNav__menuitem--link) {
+  min-height: 38px;
+  background: transparent !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer] .Mrphs-sitesNav__submenuitem-link :is(.Mrphs-sitesNav__submenuitem-icon, .toolMenuIcon),
+html[data-aums-modernizer] .Mrphs-toolsNav__menuitem--link :is(.toolMenuIcon, .Mrphs-toolsNav__menuitem--icon),
+html[data-aums-modernizer] :is(.Mrphs-siteHierarchy, .Mrphs-toolTitleNav) :is(.Mrphs-breadcrumb--icon, .Mrphs-toolTitleNav__text) {
+  color: var(--aum-accent) !important;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-sitesNav__submenuitem-link, .Mrphs-toolsNav__menuitem--link)
+  :is(.Mrphs-sitesNav__submenuitem-title, .Mrphs-toolsNav__menuitem--title) {
+  color: inherit !important;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-sitesNav__submenuitem-link, .Mrphs-toolsNav__menuitem--link):is(:hover, :focus-visible, [aria-current="page"]),
+html[data-aums-modernizer] :is(.Mrphs-sitesNav__submenuitem, .Mrphs-toolsNav__menuitem):is(.is-current, .is-selected, .selected)
+  > :is(.Mrphs-sitesNav__submenuitem-link, .Mrphs-toolsNav__menuitem--link) {
+  background: var(--aum-tint) !important;
+  color: var(--aum-accent) !important;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-sitesNav__dropdown, .Mrphs-sitesNav__favbtn) {
+  flex: 0 0 auto;
+  border-radius: 4px;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-siteHierarchy, .Mrphs-hierarchy-item, .Mrphs-breadcrumb--toolNameText) {
+  color: var(--aum-accent) !important;
+  border-color: var(--aum-rule) !important;
+}
+
+html[data-aums-modernizer] .Mrphs-toolTitleNav__link {
+  background-color: var(--aum-paper) !important;
+  color: var(--aum-accent) !important;
+  border-color: var(--aum-control) !important;
+  border-radius: 6px;
+}
+
+html[data-aums-modernizer] .Mrphs-toolTitleNav__link:is(:hover, :focus-visible) {
+  background-color: var(--aum-hover) !important;
+}
+
+html[data-aums-modernizer="tool"] body.Mrphs-container {
+  background: var(--aum-paper) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer] :is(.portletBody, .Mrphs-toolBody) :is(.breadcrumb, .calHeader, .navIntraTool) {
+  background-color: var(--aum-canvas) !important;
+  color: var(--aum-ink) !important;
+  border-color: var(--aum-rule) !important;
+}
+
+html[data-aums-modernizer] :is(.portletBody, .Mrphs-toolBody) :is(.breadcrumb, .calHeader, .navIntraTool) a {
+  color: var(--aum-accent) !important;
+}
+
+/* Keep Gridstack, Select2 and DataTables in charge of geometry and interaction. */
+html:is([data-aums-modernizer="jsp"], [data-aums-modernizer="report"])
+  :is(.portlet.light.bordered, .select2-container .select2-selection, .select2-dropdown, .dataTables_wrapper .table-bordered) {
+  border-color: var(--aum-rule) !important;
+}
+
+html:is([data-aums-modernizer="jsp"], [data-aums-modernizer="report"]) .portlet.light.bordered {
+  box-shadow: 0 2px 8px #30232e0d;
+}
+
+html:is([data-aums-modernizer="jsp"], [data-aums-modernizer="report"])
+  :is(.lbl-style, .tblHeaderLbl, .select2-container .select2-selection__rendered) {
+  color: var(--aum-ink) !important;
+}
+
+html:is([data-aums-modernizer="jsp"], [data-aums-modernizer="report"]) .dataTables_wrapper table.dataTable thead th {
+  background: var(--aum-tint) !important;
+  color: var(--aum-ink) !important;
+  border-color: var(--aum-rule) !important;
+}
+
+html:is([data-aums-modernizer="jsp"], [data-aums-modernizer="report"])
+  :is(.select2-container--bootstrap .select2-results__option--highlighted, .dataTables_paginate .pagination > .active > a) {
+  background: var(--aum-accent) !important;
+  color: #fff !important;
+}
+
 @media (max-width: 520px) {
   html:is([data-aums-modernizer="course"], [data-aums-modernizer="resources"]) #topnav {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));

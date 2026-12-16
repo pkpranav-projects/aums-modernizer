@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AUMS Modernizer",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A clearer, keyboard-friendly layout for Amrita Coimbatore AUMS and its Sakai course pages.",
   "permissions": ["storage", "downloads"],
   "background": { "service_worker": "downloads-worker.js" },
