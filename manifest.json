@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "AUMS Modernizer",
+  "version": "0.2.0",
+  "description": "A clearer, keyboard-friendly layout for Amrita Coimbatore AUMS and its Sakai course pages.",
+  "permissions": ["storage", "downloads"],
+  "background": { "service_worker": "downloads-worker.js" },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "AUMS Modernizer",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://aumscb.amrita.edu/aums/Jsp/*"
+      ],
+      "css": ["portal.css"],
+      "js": ["portal.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://aumscb.amrita.edu/portal*"],
+      "exclude_matches": ["https://aumscb.amrita.edu/portal/site/~*", "https://aumscb.amrita.edu/portal/site/%7E*"],
+      "css": ["portal.css"],
+      "js": ["course-catalog.js", "download-links.js", "resources.js", "portal.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}
