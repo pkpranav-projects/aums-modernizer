@@ -100,8 +100,7 @@ html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar) a:f
 }
 
 /* Shared Sakai course navigation and course-tool menus */
-html:is([data-aums-modernizer="course"], [data-aums-modernizer="resources"])
-  :has(> .aums-modernizer-finder + #topnav) {
+html[data-aums-modernizer] .aums-modernizer-course-bar-layout {
   flex-wrap: wrap;
 }
 
@@ -504,6 +503,143 @@ html[data-aums-modernizer="shell"] body.page-sidebar-closed #menuSearch #frmSide
 
 html[data-aums-modernizer="shell"] #navbar-menu .sub-menu {
   border-color: var(--aum-rule) !important;
+}
+
+/* Hover can still highlight a menu control. Only the native toggle changes the rail width. */
+html[data-aums-modernizer="shell"] body.page-sidebar-closed .page-sidebar:hover {
+  width: 45px !important;
+}
+
+html[data-aums-modernizer="shell"] body.page-sidebar-closed .page-sidebar:hover #navbar-menu {
+  width: 100% !important;
+}
+
+html[data-aums-modernizer="shell"] #frmSidebarSearch #txtMenuSearch {
+  background-color: var(--aum-paper) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-report-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+  height: auto !important;
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-report-grid > .grid-stack-item {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0;
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-report-grid > .grid-stack-item > .grid-stack-item-content {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  padding-block: 6px;
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-report-grid > .aums-modernizer-report-item {
+  grid-column: 1 / -1;
+  order: 1;
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-report-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-block: 10px;
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-results-title {
+  margin: 0 auto 0 0;
+  font: 600 19px/1.35 var(--aum-ui);
+  color: var(--aum-ink);
+}
+
+html[data-aums-modernizer="report"] :is(.aums-modernizer-report-export, .aums-modernizer-report-course) {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--aum-rule);
+  border-radius: 6px;
+  background: var(--aum-paper);
+  color: var(--aum-accent);
+  font: 600 13px/1.3 var(--aum-ui);
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-report-export:hover {
+  background: var(--aum-hover);
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-table-region {
+  overflow: auto;
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--aum-rule);
+}
+
+html[data-aums-modernizer="report"] table.aums-modernizer-report-table {
+  width: 100% !important;
+  min-width: min(100%, 42rem);
+  max-width: none;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-report-table tr > :is(th, td) {
+  min-width: 76px;
+  padding: 9px 12px !important;
+  border: 0 !important;
+  border-block-end: 1px solid var(--aum-rule) !important;
+  background: var(--aum-paper);
+  color: var(--aum-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-report-table tr:nth-child(2n) > td {
+  background-color: #faf7f9;
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-report-table .aums-modernizer-header-row > :is(th, td) {
+  background: var(--aum-tint) !important;
+  color: var(--aum-accent);
+  font-weight: 650;
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-report-table tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 9rem;
+  text-align: start;
+  box-shadow: 1px 0 var(--aum-rule);
+}
+
+@media (max-width: 740px) {
+  html[data-aums-modernizer="report"] .aums-modernizer-report-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 440px) {
+  html[data-aums-modernizer="report"] .aums-modernizer-report-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-report-table .aums-modernizer-np {
+  background: #fbf0d4 !important;
+  color: #714800;
+}
+
+html[data-aums-modernizer="report"] :is(.aums-modernizer-row-filtered, .aums-modernizer-column-filtered) {
+  display: none !important;
 }
 
 /* Sakai's natural menus also appear outside the dashboard and inside tool frames. */

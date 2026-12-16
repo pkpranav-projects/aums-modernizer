@@ -70,10 +70,6 @@ html[data-aums-modernizer] :is(.Mrphs-sitesNav, #topnav) {
   background-color: var(--aum-canvas) !important;
 }
 
-html[data-aums-modernizer="home"] :has(> .aums-modernizer-finder + #topnav) {
-  flex-wrap: wrap;
-}
-
 html[data-aums-modernizer="home"] #topnav {
   display: grid !important;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));

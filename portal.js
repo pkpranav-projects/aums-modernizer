@@ -10,7 +10,6 @@
   const shellPath = '/aums/Jsp/Core_Common/index.jsp';
   const courseSelector = '#topnav li.Mrphs-sitesNav__menuitem a.link-container[title], #selectSiteModal .fav-sites-entry a[title][href]';
   const replacedLabels = new Map();
-  const tableRegions = new Set();
   const sidebarControls = new Map();
   let enabled = true;
   let finder;
@@ -35,7 +34,7 @@
         document.querySelector('.page-sidebar-menu') && document.querySelector('iframe#maincontentframe')) {
       return 'shell';
     }
-    if (reports.has(path) && document.querySelector('#ir-generated-fieldset #htmlPageTopContainer_selectStep')) {
+    if (reportHeaders(path) && document.querySelector('#ir-generated-fieldset')) {
       return 'report';
     }
     if (path.startsWith('/aums/Jsp/') && window !== window.top &&
@@ -54,6 +53,13 @@
     if (/^\/portal\/site\/[^/]+(?:\/|$)/.test(path) &&
         (siteNavigation || accountMenu || document.body.classList.contains('Mrphs-portal')) && siteContent) return 'course';
     return '';
+  }
+
+  function reportHeaders(path) {
+    if (reports.has(path)) return reports.get(path);
+    if (!path.startsWith('/aums/Jsp/')) return null;
+    const title = tidy(document.querySelector('.portlet-title .caption')?.textContent);
+    return /^student mark report$/i.test(title) ? ['Exam Name'] : null;
   }
 
   function courseDetails(link) {
@@ -111,6 +117,7 @@
   function removeFinder() {
     if (!finder) return;
     for (const { item } of finder.entries) item.classList.remove('aums-modernizer-filtered');
+    finder.host.classList.remove('aums-modernizer-course-bar-layout');
     finder.panel.remove();
     finder = undefined;
   }
@@ -135,7 +142,9 @@
       summary.append(heading, status);
       panel.append(summary, input);
       nav.before(panel);
-      finder = { nav, panel, input, status, entries: [] };
+      const host = nav.parentElement;
+      host.classList.add('aums-modernizer-course-bar-layout');
+      finder = { nav, host, panel, input, status, entries: [] };
       input.addEventListener('input', filterCourses);
       panel.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && input.value) {
@@ -165,20 +174,8 @@
     if (finder.status.textContent !== count) finder.status.textContent = count;
   }
 
-  function updateTables(type, path) {
-    for (const table of document.querySelectorAll(type === 'report' ?
-      '#ir-generated-fieldset table' : 'form#showForm table:has(td.specialLink)')) {
-      const heads = new Set([...table.querySelectorAll('th')].map((th) => tidy(th.textContent)));
-      if (type === 'report' && !reports.get(path).every((header) => heads.has(header))) continue;
-      const parent = table.parentElement;
-      if (type === 'report' && parent.children.length === 1 &&
-          !parent.hasAttribute('tabindex') && !parent.hasAttribute('role') && !parent.hasAttribute('aria-label')) {
-        parent.classList.add('aums-modernizer-table-region');
-        parent.tabIndex = 0;
-        parent.setAttribute('role', 'region');
-        parent.setAttribute('aria-label', 'Academic results table');
-        tableRegions.add(parent);
-      }
+  function updateResourceTables() {
+    for (const table of document.querySelectorAll('form#showForm table:has(td.specialLink)')) {
       table.classList.add('aums-modernizer-table');
     }
   }
@@ -212,6 +209,7 @@
     delete root.dataset.aumsModernizer;
     removeFinder();
     globalThis.AumsResources?.restore();
+    globalThis.AumsReports?.restore();
     for (const [node, attributes] of sidebarControls) {
       node.removeEventListener('keydown', activateSidebarToggle);
       for (const [name, value] of Object.entries(attributes)) {
@@ -220,13 +218,6 @@
     }
     sidebarControls.clear();
     for (const [link, label] of replacedLabels) restoreLabel(link, label);
-    for (const region of tableRegions) {
-      region.classList.remove('aums-modernizer-table-region');
-      if (region.getAttribute('tabindex') === '0') region.removeAttribute('tabindex');
-      if (region.getAttribute('role') === 'region') region.removeAttribute('role');
-      if (region.getAttribute('aria-label') === 'Academic results table') region.removeAttribute('aria-label');
-    }
-    tableRegions.clear();
     for (const table of document.querySelectorAll('.aums-modernizer-table')) table.classList.remove('aums-modernizer-table');
   }
 
@@ -243,8 +234,11 @@
     if (type === 'home' || type === 'course' || type === 'resources') {
       updateFinder(updateCourses());
     }
-    if (type === 'report' || type === 'resources') updateTables(type, path);
-    if (type === 'resources') globalThis.AumsResources?.update();
+    if (type === 'report') globalThis.AumsReports?.update(reportHeaders(path));
+    if (type === 'resources') {
+      updateResourceTables();
+      globalThis.AumsResources?.update();
+    }
   }
 
   function schedule() {
@@ -253,17 +247,37 @@
     requestAnimationFrame(() => {
       pending = false;
       render();
+      observeLayout();
     });
+  }
+
+  function observeLayout() {
+    observer?.disconnect();
+    if (!enabled) return;
+    const type = root.dataset.aumsModernizer;
+    const targets = [];
+    if (['home', 'course', 'resources'].includes(type)) targets.push('#topnav', '#selectSiteModal');
+    if (type === 'resources') targets.push('form#showForm table');
+    if (type === 'report') targets.push('#ir-generated-fieldset');
+    if (!targets.length) return;
+    const nodes = [...document.querySelectorAll(targets.join(','))];
+    observer ??= new MutationObserver((changes) => {
+      if (changes.some(({ target }) => !target.parentElement?.closest('.aums-modernizer-report-bar') &&
+          !target.closest?.('.aums-modernizer-report-bar, .aums-modernizer-resource-bar'))) schedule();
+    });
+    const parents = new Set(nodes.map((node) => node.parentElement));
+    for (const parent of parents) observer.observe(parent, { childList: true });
+    for (const node of nodes) {
+      observer.observe(node, { subtree: true, childList: true, characterData: true,
+        attributes: true, attributeFilter: ['href', 'title'] });
+    }
   }
 
   function setEnabled(value) {
     enabled = value !== false;
     observer?.disconnect();
     render();
-    if (!enabled) return;
-    observer ??= new MutationObserver(schedule);
-    observer.observe(document.body, { subtree: true, childList: true, characterData: true,
-      attributes: true, attributeFilter: ['href', 'title'] });
+    observeLayout();
   }
 
   let receivedChange = false;

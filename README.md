@@ -15,11 +15,11 @@ Open **AUMS Modernizer** from Chrome's Extensions menu to switch between the mod
 
 | Page | Changes |
 | --- | --- |
-| AUMS shell and supported inner forms | Main/LMS tabs fitted to the native collapsed and expanded sidebar, matching Favorites and search controls, and a keyboard-operable sidebar toggle |
+| AUMS shell and supported inner forms | Main/LMS tabs fitted to the collapsed and expanded sidebar, with expansion controlled by the toggle button |
 | Sakai dashboard and course pages | Full-width course search and consistent course names, selected cards, tool menus and dropdowns |
 | Embedded Sakai tools | Shared headings, breadcrumbs, action buttons, tables and banners across supported course tools and dashboard widgets |
 | Sakai Resources | Filename search, selection checkboxes, Download selected, Download all files, and clearer links and table rows |
-| Published marks, grades and registration report | Restyled original tables with keyboard-accessible horizontal scrolling where the table has a dedicated container |
+| Published marks, grades and registration report | Full-width results on supported reports, a pinned first column, assessment search, a marks course picker, and CSV export of the filtered rows and columns |
 
 The course labels use the portal's title when available and the app's bundled curriculum lookup for exact, unambiguous codes. Unknown or ambiguous courses display their code. The course search filters the pinned shortcuts already rendered in the dashboard. The portal's full sites menu remains available.
 
