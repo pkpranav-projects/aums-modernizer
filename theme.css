@@ -213,6 +213,11 @@ html[data-aums-modernizer] :is(.Mrphs-toolTitleNav, .Mrphs-toolBody, .portletBod
   color: var(--aum-ink) !important;
 }
 
+html:is([data-aums-modernizer="report"], [data-aums-modernizer="jsp"])
+  .portlet .portlet-title :is(.caption, .caption-subject, .caption span) {
+  color: var(--aum-ink) !important;
+}
+
 html[data-aums-modernizer] :is(.Mrphs-toolTitleNav, .Mrphs-toolBody, .portletBody, .portlet)
   :is(.btn-default, .btn-outline, .button:not(.active), button.btn:not(.btn-danger, .btn-warning, .btn-primary, .btn-success)) {
   background-color: var(--aum-paper) !important;
