@@ -1,11 +1,10 @@
 html[data-aums-login-theme] {
   --aum-sign-paper: #fffcfa;
   --aum-sign-ink: #29222d;
-  --aum-sign-muted: #625461;
-  --aum-sign-accent: #71304e;
+  --aum-sign-accent: #a4123f;
   --aum-sign-rule: #d9cbd3;
   --aum-sign-card: min(410px, calc(100% - 28px));
-  background: #f6f2ef;
+  background: var(--aum-sign-accent);
 }
 
 html[data-aums-login-theme] body {
@@ -13,19 +12,23 @@ html[data-aums-login-theme] body {
   min-height: 100vh;
   margin: 0;
   padding: clamp(24px, 7vh, 65px) 0 24px;
-  background: radial-gradient(ellipse at 50% 0%, #ede2e9, transparent 52%), #f6f2ef !important;
+  background: var(--aum-sign-accent) !important;
   color: var(--aum-sign-ink) !important;
   font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
 }
 
 html[data-aums-login-theme] body .logo {
+  box-sizing: border-box;
+  width: min(230px, calc(100% - 28px));
   margin: 0 auto 24px !important;
-  padding: 0 !important;
+  padding: 12px 14px !important;
+  border-radius: 12px;
+  background: var(--aum-sign-paper) !important;
   text-align: center;
 }
 
 html[data-aums-login-theme] .logo img {
-  max-width: min(220px, 78vw);
+  max-width: 100%;
   height: auto;
 }
 
@@ -73,7 +76,8 @@ html[data-aums-login-theme] form:has(input[type="password"]) :is(input[name="use
   font: 400 15px/1.4 "Segoe UI", system-ui, sans-serif;
 }
 
-html[data-aums-login-theme] form:has(input[type="password"]) :is(button[type="submit"], input[type="submit"], button.btn:not([type])) {
+html[data-aums-login-theme] form:has(input[type="password"])
+  :is(button[type="submit"], input[type="submit"], button.btn:not([type]), .form-actions button.btn, .form-actions input.btn[type="button"]) {
   min-height: 42px;
   padding: 8px 18px !important;
   background: var(--aum-sign-accent) !important;
@@ -83,7 +87,8 @@ html[data-aums-login-theme] form:has(input[type="password"]) :is(button[type="su
   font-weight: 650;
 }
 
-html[data-aums-login-theme] form:has(input[type="password"]) :is(button[type="submit"], input[type="submit"], button.btn:not([type])):hover {
+html[data-aums-login-theme] form:has(input[type="password"])
+  :is(button[type="submit"], input[type="submit"], button.btn:not([type]), .form-actions button.btn, .form-actions input.btn[type="button"]):hover {
   background: #5a203b !important;
 }
 
@@ -100,6 +105,14 @@ html[data-aums-login-theme] :is(a, input, button):focus-visible {
 html[data-aums-login-theme] .copyright {
   margin: 20px auto 0 !important;
   padding-inline: 14px;
-  color: var(--aum-sign-muted) !important;
+  color: #fff4f7 !important;
   text-align: center;
+}
+
+html[data-aums-login-theme] .copyright a {
+  color: #fff4f7 !important;
+}
+
+html[data-aums-login-theme] .copyright a:focus-visible {
+  outline-color: #fff !important;
 }

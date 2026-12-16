@@ -510,6 +510,47 @@ html[data-aums-modernizer="shell"] #navbar-menu .sub-menu {
   border-color: var(--aum-rule) !important;
 }
 
+@media (min-width: 992px) {
+  html[data-aums-modernizer="shell"] .page-sidebar-wrapper > .page-sidebar {
+    box-sizing: border-box;
+    min-height: calc(100dvh - 48px);
+  }
+}
+
+html[data-aums-modernizer="shell"] #navbar-menu {
+  border-block-end: 0;
+}
+
+html[data-aums-modernizer="shell"] #navbar-menu :is(.tab-content, .page-quick-sidebar-alerts-list, li.heading) {
+  color: var(--aum-muted) !important;
+  background: var(--aum-nav) !important;
+}
+
+html[data-aums-modernizer="shell"] #navbar-menu li.heading > h3 {
+  color: var(--aum-muted) !important;
+}
+
+html[data-aums-modernizer="shell"] #menuTabId > li.active > a,
+html[data-aums-modernizer="shell"] #navbar-menu .page-sidebar-menu > li.active > a {
+  color: #a4123f !important;
+  background: #f8e8ee !important;
+}
+
+html[data-aums-modernizer="shell"] body:not(.page-sidebar-closed)
+  #navbar-menu .page-sidebar-menu > li:not(.heading) > a {
+  margin-inline: 6px;
+  padding-inline: 10px;
+}
+
+html[data-aums-modernizer="shell"] body.page-sidebar-closed
+  #navbar-menu :is(#main-menu-heading, #favourites-heading) {
+  display: none;
+}
+
+html[data-aums-modernizer="shell"] body.page-sidebar-closed #menuSearch {
+  border-block-start: 1px solid var(--aum-rule);
+}
+
 /* Hover can still highlight a menu control. Only the native toggle changes the rail width. */
 html[data-aums-modernizer="shell"] body.page-sidebar-closed .page-sidebar:hover {
   width: 45px !important;
