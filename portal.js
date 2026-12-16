@@ -8,7 +8,6 @@
     ['/aums/Jsp/StudentCourseRegistration/RegisteredStudentsReports.jsp', ['Course Code', 'Credits']]
   ]);
   const shellPath = '/aums/Jsp/Core_Common/index.jsp';
-  const path = location.pathname.replace(/\/$/, '');
   const courseSelector = '#topnav li.Mrphs-sitesNav__menuitem a.link-container[title], #selectSiteModal .fav-sites-entry a[title][href]';
   const replacedLabels = new Map();
   const tableRegions = new Set();
@@ -26,10 +25,10 @@
     return node;
   }
 
-  function pageType() {
+  function pageType(path) {
     if (!path.startsWith('/aums/Jsp/') && path !== '/portal' && !path.startsWith('/portal/')) return '';
-    if (/(?:profile|password|account|\/logout|\/login)/i.test(path) ||
-        document.querySelector('#profile2, .Mrphs-sakai-profile2, [data-tool-id="sakai.profile2"]')) return '';
+    if (/(?:profile|password|account|\/logout|\/login|\/site\/(?:~|%7e))/i.test(path) ||
+        document.querySelector('#profile2, #profile, .profile2, .Mrphs-sakai-profile2, [data-tool-id^="sakai.profile"]')) return '';
     if (document.querySelector('input[type="password"]')) return '';
     if (path === shellPath && document.querySelector('.page-header') &&
         document.querySelector('.page-sidebar-menu') && document.querySelector('iframe#maincontentframe')) {
@@ -42,12 +41,16 @@
         document.querySelector('.portlet #ir-generated-fieldset')) return 'jsp';
     if (path.startsWith('/portal/') && document.querySelector('form#showForm table') &&
         document.querySelector('form#showForm input[name="collectionId"]')) return 'resources';
-    if (window !== window.top && /^\/portal\/tool\/[^/]+(?:\/|$)/.test(path) &&
-        document.querySelector('.portletBody :is(.calendar, .announcement-list, .sakai-table, #calendarBody)')) return 'tool';
-    if (!document.querySelector('a[href$="/portal/logout"], a[href^="/portal/logout?"], #loginLink1[title="Log Out"]')) return '';
-    if (path === '/portal') return 'home';
-    if (/^\/portal\/site\/(?!~|%7e)[^/]+(?:\/(?:page|tool)\/[^/]+)?$/i.test(path) &&
-        document.querySelector('.Mrphs-classInfo, .Mrphs-toolsNav')) return 'course';
+    if (/^\/portal\/(?:tool|tool-reset|directtool)\/[^/]+(?:\/|$)/.test(path) &&
+        document.querySelector('.portletBody, body.Mrphs-portal .Mrphs-toolBody')) return 'tool';
+    const accountMenu = document.querySelector(
+      'a[href$="/portal/logout"], a[href^="/portal/logout?"], #loginLink1[title="Log Out"]');
+    const siteNavigation = document.querySelector('#topnav');
+    const siteContent = document.querySelector(
+      '.Mrphs-classInfo, .Mrphs-toolsNav, .Mrphs-toolTitleNav, .Mrphs-toolBody, .Mrphs-sakai-motd');
+    if (path === '/portal' && (accountMenu || (siteNavigation && siteContent))) return 'home';
+    if (/^\/portal\/site\/[^/]+(?:\/|$)/.test(path) &&
+        (siteNavigation || accountMenu || document.body.classList.contains('Mrphs-portal')) && siteContent) return 'course';
     return '';
   }
 
@@ -160,7 +163,7 @@
     if (finder.status.textContent !== count) finder.status.textContent = count;
   }
 
-  function updateTables(type) {
+  function updateTables(type, path) {
     for (const table of document.querySelectorAll(type === 'report' ?
       '#ir-generated-fieldset table' : 'form#showForm table:has(td.specialLink)')) {
       const heads = new Set([...table.querySelectorAll('th')].map((th) => tidy(th.textContent)));
@@ -194,7 +197,8 @@
   }
 
   function render() {
-    const type = enabled ? pageType() : '';
+    const path = location.pathname.replace(/\/$/, '');
+    const type = enabled ? pageType(path) : '';
     if (!type) {
       if (root.dataset.aumsModernizer) restore();
       return;
@@ -202,11 +206,9 @@
     if (root.dataset.aumsModernizer && root.dataset.aumsModernizer !== type) restore();
     root.dataset.aumsModernizer = type;
     if (type === 'home' || type === 'course' || type === 'resources') {
-      const entries = updateCourses();
-      if (type === 'home') updateFinder(entries);
-      else removeFinder();
+      updateFinder(updateCourses());
     }
-    if (type === 'report' || type === 'resources') updateTables(type);
+    if (type === 'report' || type === 'resources') updateTables(type, path);
     if (type === 'resources') globalThis.AumsResources?.update();
   }
 

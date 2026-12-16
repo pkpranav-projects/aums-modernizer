@@ -1,0 +1,257 @@
+html[data-aums-modernizer] {
+  --aum-accent: #71304e;
+  --aum-ink: #29242b;
+  --aum-muted: #625964;
+  --aum-canvas: #f6f4f2;
+  --aum-nav: #fcfaf9;
+  --aum-rule: #e4dce1;
+  --aum-tint: #f5eaf0;
+  --aum-hover: #f8f0f4;
+  --aum-dark: #30232e;
+  --aum-control: #b4a4ae;
+}
+
+/* JSP shell navigation */
+html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar, .page-sidebar-menu, .page-sidebar-menu > li) {
+  background: var(--aum-nav) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer="shell"] .page-sidebar {
+  border-inline-end: 1px solid var(--aum-rule);
+}
+
+html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar)
+  :is(.nav-tabs, .nav-pills, .nav-tabs > li, .tab-content, .tab-pane, .sub-menu, .dropdown-menu, .sidebar-search-wrapper) {
+  background: var(--aum-nav) !important;
+  color: var(--aum-ink) !important;
+  border-color: var(--aum-rule) !important;
+}
+
+html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar)
+  :is(.page-sidebar-menu li > a, .sub-menu li > a, .nav-tabs > li > a, .nav-pills > li > a, .dropdown-menu > li > a) {
+  background: transparent !important;
+  color: var(--aum-ink) !important;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  font-family: var(--aum-ui);
+  font-weight: 550;
+}
+
+html[data-aums-modernizer="shell"] .page-sidebar-menu > li > a {
+  box-shadow: none !important;
+}
+
+html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar)
+  :is(.page-sidebar-menu, .sub-menu, .nav-tabs, .nav-pills, .dropdown-menu) li
+  > a:is(:hover, :focus-visible, [aria-expanded="true"]),
+html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar)
+  :is(.page-sidebar-menu, .sub-menu, .nav-tabs, .nav-pills, .dropdown-menu)
+  li:is(.active, .open, .current) > a {
+  background: var(--aum-tint) !important;
+  color: var(--aum-accent) !important;
+}
+
+html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar)
+  :is(.page-sidebar-menu, .nav-tabs, .nav-pills, .sub-menu) :is(i, .arrow::before, .arrow::after) {
+  color: var(--aum-accent) !important;
+}
+
+html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar) :is(.heading, .sidebar-title, .page-sidebar-menu > li.heading > h3) {
+  background: transparent !important;
+  color: var(--aum-muted) !important;
+  font: 650 12px/1.45 var(--aum-ui);
+  letter-spacing: .045em;
+}
+
+html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar)
+  :is(.sidebar-search, .sidebar-search .input-group, .sidebar-search .input-group-btn, .search-form) {
+  background: transparent !important;
+  border-color: var(--aum-rule) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar)
+  :is(input[type="search"], input[type="text"], .sidebar-search .form-control, .search-form .form-control) {
+  min-height: 35px;
+  background: var(--aum-paper) !important;
+  color: var(--aum-ink) !important;
+  border: 1px solid var(--aum-control) !important;
+  border-radius: 6px;
+  font-family: var(--aum-ui);
+}
+
+html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar) input::placeholder {
+  color: var(--aum-muted) !important;
+  opacity: 1;
+}
+
+html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar)
+  :is(.sidebar-toggler, .sidebar-search .submit, .search-form .submit) {
+  background-color: var(--aum-tint) !important;
+  border-color: var(--aum-rule) !important;
+  border-radius: 6px;
+  color: var(--aum-accent) !important;
+}
+
+html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar) a:focus-visible {
+  outline-color: var(--aum-focus) !important;
+}
+
+/* Shared Sakai course navigation and course-tool menus */
+html:is([data-aums-modernizer="course"], [data-aums-modernizer="resources"])
+  :has(> .aums-modernizer-finder + #topnav) {
+  flex-wrap: wrap;
+}
+
+html:is([data-aums-modernizer="course"], [data-aums-modernizer="resources"]) #topnav {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 7px 9px;
+  flex: 0 0 100%;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px clamp(12px, 2vw, 24px) 14px;
+  margin: 0;
+  list-style: none;
+}
+
+html[data-aums-modernizer] #topnav > li.Mrphs-sitesNav__menuitem {
+  display: flex;
+  align-items: center;
+  padding-inline: 6px;
+  border-radius: 7px !important;
+}
+
+html[data-aums-modernizer] #topnav > li.Mrphs-sitesNav__menuitem
+  :is(.link-container, .site-favorite, .fa-star, .fa-angle-down, .fa-chevron-down, .drop, .dropdown-toggle) {
+  background: transparent !important;
+  color: var(--aum-accent) !important;
+  box-shadow: none !important;
+}
+
+html[data-aums-modernizer] #topnav > li.Mrphs-sitesNav__menuitem > :is(a, button, .link-container, .dropdown-toggle),
+html[data-aums-modernizer] #topnav > li.Mrphs-sitesNav__menuitem a.link-container {
+  border-color: transparent !important;
+}
+
+html[data-aums-modernizer] #topnav > li.Mrphs-sitesNav__menuitem:is(.active, .selected, .is-selected,
+  .Mrphs-sitesNav__menuitem--active, .Mrphs-sitesNav__menuitem--current, .Mrphs-sitesNav__menuitem--selected,
+  :has(> a[aria-current]:not([aria-current="false"]))) {
+  background: var(--aum-tint) !important;
+  border-color: #c8adbb !important;
+}
+
+html:is([data-aums-modernizer="course"], [data-aums-modernizer="resources"]) .aums-modernizer-finder-heading {
+  font-size: clamp(21px, 2vw, 26px);
+}
+
+html:is([data-aums-modernizer="course"], [data-aums-modernizer="resources"])
+  #topnav a.link-container:has(.aums-modernizer-label) {
+  min-height: 44px;
+  padding-block: 5px;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolsNav, .Mrphs-toolsNav__menu, #toolMenu, #toolMenuWrap, #topnav > li ul),
+html[data-aums-modernizer] :is(.Mrphs-sitesNav, #topnav)
+  :is(.dropdown-menu, ul.otherSitesCategorList, ul.siteTools, ul.toolMenu, [role="menu"]) {
+  background: var(--aum-paper) !important;
+  color: var(--aum-ink) !important;
+  border-color: var(--aum-rule) !important;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-sitesNav, #topnav) :is(.dropdown-menu, ul.siteTools, ul.toolMenu, [role="menu"]),
+html[data-aums-modernizer] #topnav > li ul {
+  border: 1px solid var(--aum-rule) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 12px 25px #30232e26 !important;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolsNav, .Mrphs-toolsNav__menu, #toolMenu, #toolMenuWrap, #topnav > li ul)
+  :is(li, a, button),
+html[data-aums-modernizer] :is(.Mrphs-sitesNav, #topnav) :is(.dropdown-menu, ul.siteTools, ul.toolMenu, [role="menu"])
+  :is(li, a, button) {
+  background: transparent !important;
+  color: var(--aum-ink) !important;
+  border-color: var(--aum-rule) !important;
+  font-family: var(--aum-ui);
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolsNav, .Mrphs-toolsNav__menu, #toolMenu, #toolMenuWrap,
+  #topnav > li ul, #topnav .dropdown-menu, #topnav ul.siteTools, #topnav ul.toolMenu, #topnav [role="menu"])
+  :is(a, button):is(:hover, :focus-visible, [aria-current]:not([aria-current="false"])),
+html[data-aums-modernizer] :is(.Mrphs-toolsNav, #toolMenu, #topnav > li ul, #topnav .dropdown-menu, #topnav ul.siteTools, #topnav ul.toolMenu)
+  li:is(.active, .selected, .current, .is-selected) > :is(a, button) {
+  background: var(--aum-tint) !important;
+  color: var(--aum-accent) !important;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolsNav, #toolMenu, #topnav > li ul, #topnav .dropdown-menu, #topnav ul.siteTools, #topnav ul.toolMenu)
+  :is(a, button) :is(i, [class*="fa-"], [class*="icon-"]) {
+  color: var(--aum-accent) !important;
+}
+
+/* Inner pages keep tool actions, form controls, and status semantics. */
+html[data-aums-modernizer] :is(.Mrphs-portalWrapper, .Mrphs-pagebody, .Mrphs-pageColumns) {
+  background-color: var(--aum-canvas) !important;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-container--tool, .Mrphs-toolBody, .portletBody, .portlet.light.bordered) {
+  background-color: var(--aum-paper) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolTitleNav, .portlet-title) {
+  background: var(--aum-paper) !important;
+  border-bottom-color: var(--aum-rule) !important;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolTitleNav, .Mrphs-toolBody, .portletBody, .portlet-title)
+  :is(h1, h2, h3, .Mrphs-toolTitleNav__title, .caption) {
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolTitleNav, .Mrphs-toolBody, .portletBody, .portlet)
+  :is(.btn-default, .btn-outline, .button:not(.active), button.btn:not(.btn-danger, .btn-warning, .btn-primary, .btn-success)) {
+  background-color: var(--aum-paper) !important;
+  color: var(--aum-accent) !important;
+  border-color: var(--aum-control) !important;
+  border-radius: 6px;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolTitleNav, .Mrphs-toolBody, .portletBody, .portlet) .btn-primary {
+  background-color: var(--aum-accent) !important;
+  border-color: var(--aum-accent) !important;
+  color: white !important;
+  border-radius: 6px;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolBody, .portletBody, .portlet)
+  :is(.alert-info, .sak-banner-info, .information) {
+  background: var(--aum-tint) !important;
+  color: var(--aum-ink) !important;
+  border-color: #c8adbb !important;
+  border-radius: 5px;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolBody, .portletBody, .portlet)
+  :is(input.form-control:not([type="hidden"]), select.form-control, textarea.form-control) {
+  border-color: var(--aum-control);
+  border-radius: 6px;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolBody, .portletBody, .portlet)
+  :is(table.sakai-table, table.table, table.listHier) > :is(thead, tbody, tfoot) > tr > th {
+  background-color: var(--aum-tint);
+  color: var(--aum-ink);
+  border-color: var(--aum-rule);
+}
+
+@media (max-width: 520px) {
+  html:is([data-aums-modernizer="course"], [data-aums-modernizer="resources"]) #topnav {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  }
+}
