@@ -2,6 +2,10 @@
 
 A presentation layer for the Coimbatore AUMS portal. The interface uses the same course links, menu controls, semester selectors, resource forms and report tables as AUMS.
 
+## Install from GitHub
+
+Get the extension ZIP from the [latest GitHub release](https://github.com/pkpranav-projects/aums-modernizer/releases/latest).
+
 ## Install
 
 1. Extract the ZIP to a permanent folder.
