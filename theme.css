@@ -250,6 +250,137 @@ html[data-aums-modernizer] :is(.Mrphs-toolBody, .portletBody, .portlet)
   border-color: var(--aum-rule);
 }
 
+/* Keep the native fixed-header height, menus and notification positioning. */
+html[data-aums-modernizer="shell"] .page-header.navbar {
+  background: #251c27 !important;
+  border-bottom: 1px solid #4b3a4b;
+  box-shadow: 0 2px 8px #21192424;
+}
+
+html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li > a {
+  color: #fff8fb !important;
+  background: transparent !important;
+}
+
+html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li > a > :is(i, span[class*="icon-"]) {
+  color: inherit !important;
+}
+
+html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li.open > a,
+html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li > a:is(:hover, :focus-visible) {
+  background: #493547 !important;
+}
+
+html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li > a:focus-visible {
+  outline: 2px solid #f5c6dc !important;
+  outline-offset: -2px;
+}
+
+html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li > a .badge {
+  background: #a04e75 !important;
+  color: #fff !important;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  html[data-aums-modernizer="shell"] .page-header.navbar > .page-header-inner {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    gap: clamp(9px, 1.15vw, 20px);
+    padding-inline: clamp(10px, 1.55vw, 28px);
+  }
+
+  html[data-aums-modernizer="shell"] .page-header-inner::before,
+  html[data-aums-modernizer="shell"] .page-header-inner::after {
+    display: none;
+  }
+
+  html[data-aums-modernizer="shell"] .page-header-inner > .page-logo {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    width: auto !important;
+    padding: 0 !important;
+  }
+
+  html[data-aums-modernizer="shell"] .page-logo > a {
+    display: flex;
+    align-items: center;
+  }
+
+  html[data-aums-modernizer="shell"] .page-logo img.logo-default {
+    display: block;
+    width: auto;
+    height: 38px;
+    margin: 0 !important;
+    object-fit: contain;
+  }
+
+  html[data-aums-modernizer="shell"] .page-header-inner > #profileDetails {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    width: auto !important;
+    margin-inline-start: auto;
+    padding: 0 !important;
+    text-align: end;
+    border: 0;
+  }
+
+  html[data-aums-modernizer="shell"] #profileDetails > :is(#userprofile, .curTimeToDisplay) {
+    width: auto !important;
+    margin: 0 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 600 12px/1.4 var(--aum-ui);
+    color: #fff8fb !important;
+  }
+
+  html[data-aums-modernizer="shell"] #profileDetails > .curTimeToDisplay {
+    font-size: 11px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: #d8c5d6 !important;
+  }
+
+  html[data-aums-modernizer="shell"] .page-header-inner > .verticalLine {
+    flex: 0 0 1px;
+    width: 1px !important;
+    height: 28px !important;
+    background: #604c60 !important;
+    border: 0 !important;
+  }
+
+  html[data-aums-modernizer="shell"] .page-header-inner > #navbar {
+    flex: 0 0 auto;
+    width: auto !important;
+    min-height: 0;
+    margin: 0 !important;
+  }
+
+  html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin: 0 !important;
+  }
+
+  html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 34px;
+    height: 36px;
+    padding: 0 7px !important;
+    border-radius: 7px;
+  }
+}
+
 /* The live Coimbatore shell keeps a 45px collapsed rail and a 235px open rail. */
 html[data-aums-modernizer="shell"] #navbar-menu {
   box-sizing: border-box;
