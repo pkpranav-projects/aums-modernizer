@@ -8,11 +8,13 @@
     ['/aums/Jsp/StudentCourseRegistration/RegisteredStudentsReports.jsp', ['Course Code', 'Credits']]
   ]);
   const shellPath = '/aums/Jsp/Core_Common/index.jsp';
+  const homePath = shellPath + '?task=off';
   const courseSelector = '#topnav li.Mrphs-sitesNav__menuitem a.link-container[title], #selectSiteModal .fav-sites-entry a[title][href]';
   const replacedLabels = new Map();
   const sidebarControls = new Map();
   let enabled = true;
   let finder;
+  let logoLink;
   let observer;
   let pending = false;
 
@@ -205,11 +207,42 @@
     if (search && !tidy(search.textContent)) labelSidebarControl(search, { 'aria-label': 'Search AUMS menus' });
   }
 
+  function openHomeFromLogo(event) {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const home = document.querySelector('#top_home > a:not([data-toggle="dropdown"])');
+    if (!home || home === event.currentTarget) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    home.click();
+  }
+
+  function restoreLogo() {
+    if (!logoLink) return;
+    const { node, href } = logoLink;
+    node.removeEventListener('click', openHomeFromLogo, true);
+    if (node.getAttribute('href') === homePath) {
+      if (href === null) node.removeAttribute('href');
+      else node.setAttribute('href', href);
+    }
+    logoLink = undefined;
+  }
+
+  function updateLogo() {
+    const node = document.querySelector('.page-header .page-logo > a');
+    if (!node || logoLink?.node === node) return;
+    restoreLogo();
+    logoLink = { node, href: node.getAttribute('href') };
+    node.setAttribute('href', homePath);
+    labelSidebarControl(node, { 'aria-label': 'AUMS home and pinned courses' });
+    node.addEventListener('click', openHomeFromLogo, true);
+  }
+
   function restore() {
     delete root.dataset.aumsModernizer;
     removeFinder();
     globalThis.AumsResources?.restore();
     globalThis.AumsReports?.restore();
+    restoreLogo();
     for (const [node, attributes] of sidebarControls) {
       node.removeEventListener('keydown', activateSidebarToggle);
       for (const [name, value] of Object.entries(attributes)) {
@@ -230,7 +263,10 @@
     }
     if (root.dataset.aumsModernizer && root.dataset.aumsModernizer !== type) restore();
     root.dataset.aumsModernizer = type;
-    if (type === 'shell') updateSidebar();
+    if (type === 'shell') {
+      updateSidebar();
+      updateLogo();
+    }
     if (type === 'home' || type === 'course' || type === 'resources') {
       updateFinder(updateCourses());
     }
