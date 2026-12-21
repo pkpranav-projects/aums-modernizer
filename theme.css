@@ -132,7 +132,7 @@ html[data-aums-modernizer] #topnav > li.Mrphs-sitesNav__menuitem:is(.active, .se
 }
 
 html:is([data-aums-modernizer="course"], [data-aums-modernizer="resources"]) .aums-modernizer-finder-heading {
-  font-size: clamp(21px, 2vw, 26px);
+  font-size: clamp(19px, 1.5vw, 22px);
 }
 
 html:is([data-aums-modernizer="course"], [data-aums-modernizer="resources"])
@@ -498,16 +498,27 @@ html[data-aums-modernizer="shell"] #navbar-menu .sub-menu {
 }
 
 @media (min-width: 992px) {
+  html[data-aums-modernizer="shell"] body.page-header-fixed .page-container:has(> .page-sidebar-wrapper + .page-content-wrapper) {
+    display: flex;
+    align-items: flex-start;
+  }
+
   html[data-aums-modernizer="shell"] body.page-header-fixed .page-container > .page-sidebar-wrapper {
     position: sticky;
     top: 54px;
-    align-self: start;
+    flex: 0 0 auto;
     z-index: 2;
   }
 
-  html[data-aums-modernizer="shell"] .page-sidebar-wrapper > .page-sidebar {
-    box-sizing: border-box;
-    min-height: calc(100dvh - 48px);
+  html[data-aums-modernizer="shell"] body.page-header-fixed .page-sidebar-wrapper + .page-content-wrapper {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  html[data-aums-modernizer="shell"] body.page-header-fixed .page-sidebar-wrapper + .page-content-wrapper > .page-content {
+    margin-inline-start: 0 !important;
+    padding-block-end: 0 !important;
   }
 }
 
@@ -1266,7 +1277,7 @@ html.aums-modernizer-captured-shell .aums-modernizer-avatar {
 }
 
 html.aums-modernizer-captured-shell #viewphoto {
-  display: block;
+  display: block !important;
   width: 26px;
   height: 26px;
   border-radius: 6px;
@@ -1274,7 +1285,11 @@ html.aums-modernizer-captured-shell #viewphoto {
 }
 
 html.aums-modernizer-captured-shell .aums-modernizer-avatar-fallback #viewphoto {
-  visibility: hidden;
+  visibility: hidden !important;
+}
+
+html.aums-modernizer-captured-shell .aums-modernizer-avatar:not(.aums-modernizer-avatar-fallback) #viewphoto {
+  visibility: visible !important;
 }
 
 html.aums-modernizer-captured-shell .aums-modernizer-avatar-fallback::before,
@@ -1394,8 +1409,4 @@ html.aums-modernizer-captured-shell [class*="SubLevelArea"] :is(tr:hover > td, [
 html.aums-modernizer-captured-shell :is(.ui-layout-center, .outer-center, #mainDiv, iframe#maincontentframe) {
   background: var(--aum-canvas) !important;
   border-color: var(--aum-rule) !important;
-}
-
-html.aums-modernizer-captured-shell iframe#maincontentframe {
-  translate: 0 var(--aum-legacy-menu-offset, 0px);
 }

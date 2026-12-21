@@ -17,6 +17,10 @@
   const sidebarControls = new Map();
   const contentFrames = 'iframe#maincontentframe, iframe#Iframe1, iframe#sakaiframeId, iframe.portletMainIframe';
   const scrollingDefaults = new Map();
+  let sizedFrame;
+  let frameParent;
+  let frameResize;
+  let frameSizeRequest = 0;
   let enabled;
   let finder;
   let sections;
@@ -419,57 +423,75 @@
   }
 
   function watchLegacyAvatar(banner) {
-    const photo = banner.querySelector('#div_viewphoto > img#viewphoto');
-    if (!photo) return () => {};
-    const holder = photo.parentElement;
+    const holder = banner.querySelector('#div_viewphoto');
+    if (!holder) return () => {};
     function update() {
-      const source = photo.getAttribute('src') || '';
-      const hasPhoto = photo.complete && photo.naturalWidth > 0 && !/(?:^|\/)abs\.jpg(?:[?#]|$)/i.test(source);
+      const photo = holder.querySelector('img#viewphoto');
+      const source = photo?.currentSrc || photo?.getAttribute('src') || '';
+      const hasPhoto = photo?.naturalWidth > 0 && !/(?:^|\/)abs\.jpg(?:[?#]|$)/i.test(source);
       holder.classList.toggle('aums-modernizer-avatar-fallback', !hasPhoto);
     }
     holder.classList.add('aums-modernizer-avatar');
-    photo.addEventListener('load', update);
-    photo.addEventListener('error', update);
+    // Image events do not bubble, but capture also handles a replaced image.
+    holder.addEventListener('load', update, true);
+    holder.addEventListener('error', update, true);
+    const changes = new MutationObserver(update);
+    changes.observe(holder, { subtree: true, childList: true, attributes: true, attributeFilter: ['src', 'srcset'] });
     update();
     return () => {
+      changes.disconnect();
       holder.classList.remove('aums-modernizer-avatar', 'aums-modernizer-avatar-fallback');
-      photo.removeEventListener('load', update);
-      photo.removeEventListener('error', update);
+      holder.removeEventListener('load', update, true);
+      holder.removeEventListener('error', update, true);
     };
   }
 
-  function compactLegacyMenuGap(navigation) {
-    const frame = document.getElementById('maincontentframe');
-    if (!frame) return () => {};
-    const messageBar = document.getElementById('hotbutton');
-    let offset = 0;
-    let pending = 0;
-    function update() {
-      pending = 0;
-      const menu = navigation.getBoundingClientRect();
-      const gap = Math.round(frame.getBoundingClientRect().top + offset - menu.bottom) - 3;
-      const messageVisible = messageBar?.getBoundingClientRect().height > 0 &&
-        getComputedStyle(messageBar).visibility === 'visible';
-      const next = menu.height > 0 && !messageVisible && gap >= 5 && gap <= 28 ? gap : 0;
-      if (next === offset) return;
-      offset = next;
-      if (offset) frame.style.setProperty('--aum-legacy-menu-offset', `-${offset}px`);
-      else frame.style.removeProperty('--aum-legacy-menu-offset');
+  function scheduleFrameSize() {
+    if (frameSizeRequest) return;
+    frameSizeRequest = requestAnimationFrame(() => {
+      frameSizeRequest = 0;
+      if (!sizedFrame?.isConnected || !sizedFrame.getClientRects().length) return;
+      const viewport = document.compatMode === 'BackCompat' ? window.innerHeight : root.clientHeight;
+      const top = sizedFrame.getBoundingClientRect().top + window.scrollY;
+      const available = Math.floor(viewport - top);
+      const limit = available > 0 ? available + 'px' : '';
+      if (sizedFrame.style.getPropertyValue('--aum-frame-limit') !== limit) {
+        if (limit) sizedFrame.style.setProperty('--aum-frame-limit', limit);
+        else sizedFrame.style.removeProperty('--aum-frame-limit');
+      }
+    });
+  }
+
+  function stopFrameSizing() {
+    if (!sizedFrame) return;
+    if (frameSizeRequest) cancelAnimationFrame(frameSizeRequest);
+    frameSizeRequest = 0;
+    frameResize.disconnect();
+    window.removeEventListener('resize', scheduleFrameSize);
+    sizedFrame.removeEventListener('load', scheduleFrameSize);
+    sizedFrame.classList.remove('aums-modernizer-sized-frame');
+    sizedFrame.style.removeProperty('--aum-frame-limit');
+    sizedFrame = frameParent = undefined;
+  }
+
+  function sizeShellFrame(type) {
+    const selector = type === 'wrapper' ? 'iframe#Iframe1, iframe#sakaiframeId' :
+      (type === 'shell' || type === 'legacy-shell') ? 'iframe#maincontentframe' : '';
+    const frame = selector ? document.querySelector(selector) : null;
+    if (frame === sizedFrame && frame?.parentElement === frameParent) {
+      scheduleFrameSize();
+      return;
     }
-    const schedule = () => { if (!pending) pending = requestAnimationFrame(update); };
-    const resize = new ResizeObserver(schedule);
-    const changes = new MutationObserver(schedule);
-    for (const node of new Set([navigation, frame, frame.parentElement, messageBar].filter(Boolean))) {
-      resize.observe(node);
-      changes.observe(node, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
-    }
-    schedule();
-    return () => {
-      resize.disconnect();
-      changes.disconnect();
-      if (pending) cancelAnimationFrame(pending);
-      frame.style.removeProperty('--aum-legacy-menu-offset');
-    };
+    stopFrameSizing();
+    if (!frame) return;
+    sizedFrame = frame;
+    frameParent = frame.parentElement;
+    frame.classList.add('aums-modernizer-sized-frame');
+    frameResize = new ResizeObserver(scheduleFrameSize);
+    frameResize.observe(frameParent);
+    window.addEventListener('resize', scheduleFrameSize, { passive: true });
+    frame.addEventListener('load', scheduleFrameSize);
+    scheduleFrameSize();
   }
 
   function updateCapturedLegacyHeader(banner) {
@@ -507,15 +529,7 @@
     for (const [node, className] of marked) node.classList.add(className);
     document.documentElement.classList.add('aums-modernizer-captured-shell');
     marked.push([document.documentElement, 'aums-modernizer-captured-shell']);
-    const stopAvatar = watchLegacyAvatar(banner);
-    const stopGap = compactLegacyMenuGap(navigation);
-    legacyHeader = {
-      nav: navigation, banner, marked, labels, controls,
-      cleanup() {
-        stopAvatar();
-        stopGap();
-      }
-    };
+    legacyHeader = { nav: navigation, banner, marked, labels, controls, cleanup: watchLegacyAvatar(banner) };
     return true;
   }
 
@@ -598,6 +612,7 @@
   function restore() {
     delete root.dataset.aumsModernizer;
     delete root.dataset.aumsScrollContent;
+    stopFrameSizing();
     for (const [frame, original] of scrollingDefaults) {
       if (frame.getAttribute('scrolling') === 'auto') frame.setAttribute('scrolling', original);
     }
@@ -629,8 +644,9 @@
       if (!scrollingDefaults.has(frame)) scrollingDefaults.set(frame, original);
       frame.setAttribute('scrolling', 'auto');
     }
-    root.toggleAttribute('data-aums-scroll-content', window !== window.top &&
-      !['shell', 'legacy-shell'].includes(type));
+    if (window !== window.top && !['shell', 'legacy-shell'].includes(type)) {
+      root.dataset.aumsScrollContent = document.compatMode === 'BackCompat' ? 'quirks' : 'standard';
+    }
   }
 
   function render() {
@@ -648,6 +664,7 @@
       updateLogo();
     }
     if (type === 'legacy-shell') updateLegacyHeader();
+    sizeShellFrame(type);
     if (type === 'home' || type === 'course' || type === 'resources') {
       updateFinder(updateCourses());
     }
@@ -691,12 +708,15 @@
         }
         if (attributeName !== 'class') return true;
         const nativeClasses = (value) => (value || '').split(/\s+/)
-          .filter((name) => !name.startsWith('aums-modernizer-')).join(' ').trim();
+          .filter((name) => !name.startsWith('aums-modernizer-') &&
+            !(node.matches('tr, th, td') && /^(?:hover|odd|even)$/.test(name))).join(' ').trim();
         return nativeClasses(oldValue) !== nativeClasses(target.getAttribute('class'));
       })) schedule();
     });
     const parents = new Set(nodes.map((node) => node.parentElement));
-    for (const parent of parents) observer.observe(parent, { childList: true });
+    for (const parent of parents) {
+      if (parent) observer.observe(parent, { childList: true });
+    }
     for (const node of nodes) {
       observer.observe(node, { subtree: true, childList: true, characterData: true,
         attributes: true, attributeOldValue: true,
