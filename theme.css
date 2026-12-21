@@ -511,10 +511,47 @@ html[data-aums-modernizer="shell"] #navbar-menu .sub-menu {
 }
 
 @media (min-width: 992px) {
+  html[data-aums-modernizer="shell"] body.page-header-fixed .page-container > .page-sidebar-wrapper {
+    position: sticky;
+    top: 54px;
+    align-self: start;
+    z-index: 2;
+  }
+
   html[data-aums-modernizer="shell"] .page-sidebar-wrapper > .page-sidebar {
     box-sizing: border-box;
     min-height: calc(100dvh - 48px);
   }
+}
+
+html[data-aums-modernizer] .aums-modernizer-course-sections {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-block: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--aum-rule);
+  border-radius: 8px;
+  background: var(--aum-paper);
+  font: 500 13px/1.4 var(--aum-ui);
+}
+
+html[data-aums-modernizer] .aums-modernizer-course-sections-title {
+  margin-inline-end: 4px;
+  color: var(--aum-ink);
+  font-weight: 600;
+}
+
+html[data-aums-modernizer] a.aums-modernizer-course-section {
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: var(--aum-accent) !important;
+}
+
+html[data-aums-modernizer] a.aums-modernizer-course-section:is(:hover, :focus-visible, [aria-current="page"]) {
+  background-color: var(--aum-tint);
+  color: var(--aum-accent) !important;
 }
 
 html[data-aums-modernizer="shell"] #navbar-menu {

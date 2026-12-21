@@ -68,7 +68,7 @@
       refresh(state);
       if (controls === state) {
         state.status.textContent = started === urls.length
-          ? `${started} ${started === 1 ? 'download' : 'downloads'} started. Check Chrome Downloads.`
+          ? `${started} ${started === 1 ? 'download' : 'downloads'} started. Check your browser’s downloads.`
           : `Started ${started} of ${urls.length} downloads. Open the original file links for anything missing.`;
         if (document.activeElement === document.body) activeButton?.focus();
       }
@@ -125,7 +125,7 @@
       return;
     }
     const folder = form.querySelector('input[name="collectionId"]')?.value;
-    if (controls?.table !== table || controls.folder !== folder) {
+    if (controls?.table !== table || controls.folder !== folder || !controls.bar.isConnected) {
       restore();
       controls = createToolbar(table, folder);
     }

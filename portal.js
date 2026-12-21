@@ -10,10 +10,13 @@
   const shellPath = '/aums/Jsp/Core_Common/index.jsp';
   const homePath = shellPath + '?task=off';
   const courseSelector = '#topnav li.Mrphs-sitesNav__menuitem a.link-container[title], #selectSiteModal .fav-sites-entry a[title][href]';
+  const toolLinks = '.Mrphs-toolsNav__menu a[href], #toolMenu a[href], #toolMenuWrap a[href], .Mrphs-sitesNav__submenu a[href]';
+  const sitePath = /^\/portal\/site\/((?!~|%7e)[^/]+)(?:\/|$)/i;
   const replacedLabels = new Map();
   const sidebarControls = new Map();
   let enabled = true;
   let finder;
+  let sections;
   let logoLink;
   let observer;
   let pending = false;
@@ -182,6 +185,93 @@
     }
   }
 
+  function courseContext() {
+    let site;
+    let source;
+    let frame = window;
+    while (true) {
+      try {
+        if (frame.location.origin !== location.origin) break;
+        const match = sitePath.exec(frame.location.pathname);
+        if (match) {
+          site ??= match[1];
+          if (site === match[1]) source ??= frame;
+        }
+        if (!site) {
+          const course = frame.document.querySelector(
+            '.Mrphs-siteHierarchy a[href*="/portal/site/"], #topnav a.link-container[aria-current="page"], ' +
+            '#topnav .Mrphs-sitesNav__menuitem--active a.link-container');
+          const breadcrumb = course && sitePath.exec(course.pathname);
+          if (breadcrumb && course.origin === location.origin) {
+            site = breadcrumb[1];
+            source = frame;
+          }
+        }
+        if (frame === frame.parent) break;
+        frame = frame.parent;
+      } catch {
+        break;
+      }
+    }
+    return { site, source };
+  }
+
+  function removeSections() {
+    sections?.panel.remove();
+    sections = undefined;
+  }
+
+  function updateSections(type) {
+    const anchor = type === 'resources' ? document.querySelector('form#showForm') :
+      document.querySelector('.Mrphs-toolBody, .portletBody, .Mrphs-classInfo, .Mrphs-toolTitleNav');
+    const { site, source } = courseContext();
+    if (!site || !anchor) {
+      removeSections();
+      return;
+    }
+
+    const courseHome = '/portal/site/' + site;
+    const links = new Map();
+    for (const page of new Set([window, source])) {
+      if (!page) continue;
+      for (const link of page.document.querySelectorAll(toolLinks)) {
+        if (link.origin !== location.origin) continue;
+        const url = new URL(link.href);
+        const name = tidy(link.textContent) || tidy(link.title);
+        if (!name || !url.pathname.startsWith(courseHome + '/')) continue;
+        if (!links.has(url.href)) links.set(url.href, { name, page,
+          current: url.pathname === location.pathname || url.pathname === source?.location.pathname ||
+            link.getAttribute('aria-current') === 'page' });
+      }
+    }
+    if (!links.size && location.pathname.replace(/\/$/, '') === courseHome) {
+      removeSections();
+      return;
+    }
+    const signature = JSON.stringify([...links].map(([href, { name, current }]) => [href, name, current]));
+    if (sections?.anchor === anchor && sections.site === site && sections.source === source &&
+        sections.signature === signature && sections.panel.isConnected) return;
+    removeSections();
+
+    const panel = element('nav', 'aums-modernizer-course-sections');
+    panel.setAttribute('aria-label', 'Course sections');
+    panel.append(element('span', 'aums-modernizer-course-sections-title', 'Course sections'));
+    const entries = links.size ? links : [[courseHome, { name: 'Open course home', page: source || window }]];
+    for (const [href, { name, page, current }] of entries) {
+      const link = element('a', 'aums-modernizer-course-section', name);
+      link.href = href;
+      if (current) link.setAttribute('aria-current', 'page');
+      if (page !== window) link.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        page.location.assign(link.href);
+      });
+      panel.append(link);
+    }
+    anchor.before(panel);
+    sections = { anchor, panel, signature, site, source };
+  }
+
   function labelSidebarControl(node, attributes) {
     if (!node || sidebarControls.has(node)) return;
     const added = {};
@@ -240,6 +330,7 @@
   function restore() {
     delete root.dataset.aumsModernizer;
     removeFinder();
+    removeSections();
     globalThis.AumsResources?.restore();
     globalThis.AumsReports?.restore();
     restoreLogo();
@@ -270,6 +361,7 @@
     if (type === 'home' || type === 'course' || type === 'resources') {
       updateFinder(updateCourses());
     }
+    if (type === 'course' || type === 'resources' || type === 'tool') updateSections(type);
     if (type === 'report') globalThis.AumsReports?.update(reportHeaders(path));
     if (type === 'resources') {
       updateResourceTables();
@@ -293,19 +385,20 @@
     const type = root.dataset.aumsModernizer;
     const targets = [];
     if (['home', 'course', 'resources'].includes(type)) targets.push('#topnav', '#selectSiteModal');
-    if (type === 'resources') targets.push('form#showForm table');
+    if (type === 'course' || type === 'resources') targets.push('.Mrphs-toolsNav__menu', '#toolMenu', '#toolMenuWrap');
+    if (type === 'resources') targets.push('form#showForm');
     if (type === 'report') targets.push('#ir-generated-fieldset');
     if (!targets.length) return;
     const nodes = [...document.querySelectorAll(targets.join(','))];
     observer ??= new MutationObserver((changes) => {
       if (changes.some(({ target }) => !target.parentElement?.closest('.aums-modernizer-report-bar') &&
-          !target.closest?.('.aums-modernizer-report-bar, .aums-modernizer-resource-bar'))) schedule();
+          !target.closest?.('.aums-modernizer-report-bar, .aums-modernizer-resource-bar, .aums-modernizer-course-sections'))) schedule();
     });
     const parents = new Set(nodes.map((node) => node.parentElement));
     for (const parent of parents) observer.observe(parent, { childList: true });
     for (const node of nodes) {
       observer.observe(node, { subtree: true, childList: true, characterData: true,
-        attributes: true, attributeFilter: ['href', 'title'] });
+        attributes: true, attributeFilter: ['href', 'title', 'hidden', 'aria-hidden', 'value'] });
     }
   }
 

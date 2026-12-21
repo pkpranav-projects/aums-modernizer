@@ -5,7 +5,7 @@
   <p>
     <a href="#chrome"><img alt="Chrome · Load unpacked" src="https://img.shields.io/badge/Chrome-Load%20unpacked-237C4A?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white"></a>
     <a href="#firefox"><img alt="Firefox · Temporary add-on" src="https://img.shields.io/badge/Firefox-Temporary%20add--on-B84917?style=for-the-badge&amp;logo=firefoxbrowser&amp;logoColor=white"></a>
-    <a href="https://github.com/pkpranav-projects/aums-modernizer/releases/latest"><img alt="Latest release · v0.5.4" src="https://img.shields.io/badge/Release-v0.5.4-A61347?style=for-the-badge"></a>
+    <a href="https://github.com/pkpranav-projects/aums-modernizer/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/GitHub-Latest%20release-A61347?style=for-the-badge"></a>
     <a href="LICENSE"><img alt="License · MIT" src="https://img.shields.io/badge/License-MIT-604964?style=for-the-badge"></a>
   </p>
   <p><a href="https://github.com/pkpranav-projects/aums-modernizer/releases/latest"><b>Download the latest release</b></a> &nbsp;·&nbsp; <a href="#installation">Installation</a> &nbsp;·&nbsp; <a href="#what-you-can-do">Features</a></p>
@@ -35,7 +35,7 @@
 
 ### Chrome
 
-1. Download [`AUMS_Modernizer_Chrome_v0.5.4.zip`](https://github.com/pkpranav-projects/aums-modernizer/releases/download/v0.5.4/AUMS_Modernizer_Chrome_v0.5.4.zip).
+1. Download the **AUMS_Modernizer_Chrome** ZIP from the [latest release](https://github.com/pkpranav-projects/aums-modernizer/releases/latest).
 2. In Windows File Explorer, open **Downloads**, right-click the ZIP, and choose **Extract All…**. Pick a folder you can keep and select **Extract**.
 3. In Chrome, type `chrome://extensions` in the address bar and press **Enter**. Turn on **Developer mode** in the upper-right corner.
 4. Click **Load unpacked**. In the folder picker, select the extracted folder that contains `manifest.json` and click **Select Folder**. If the ZIP extracted into a nested folder, open it until you can locate `manifest.json`.
@@ -45,7 +45,7 @@ Keep the extracted folder in place while Chrome uses it. To update, replace its 
 
 ### Firefox
 
-1. Download [`AUMS_Modernizer_Firefox_v0.5.4.zip`](https://github.com/pkpranav-projects/aums-modernizer/releases/download/v0.5.4/AUMS_Modernizer_Firefox_v0.5.4.zip) and leave it zipped.
+1. Download the **AUMS_Modernizer_Firefox** ZIP from the [latest release](https://github.com/pkpranav-projects/aums-modernizer/releases/latest) and leave it zipped.
 2. In Firefox 121 or later, type `about:debugging` in the address bar and press **Enter**. Click **This Firefox** in the sidebar.
 3. Click **Load Temporary Add-on…**. Browse to **Downloads**, select the Firefox ZIP, and click **Open**.
 4. Check that **AUMS Modernizer** appears under **Temporary Extensions**, then open or refresh [Coimbatore AUMS](https://aumscb.amrita.edu/aums/Jsp/Core_Common/index.jsp?task=off).
@@ -58,6 +58,7 @@ The Firefox ZIP is unsigned. Load it again after restarting Firefox. Permanent i
 | --- | --- |
 | **Find a course** | Search Pinned courses by name or code. Click the Amrita logo to return to the dashboard. |
 | **Make room for your work** | Expand or collapse the Main/LMS sidebar with its menu button. |
+| **Find course sections** | Open a course or its Resources page to see available section links. A nested page without a section menu links back to the course home when the course is identifiable. |
 | **Download course materials** | Open **Resources**, search filenames, then choose **Download selected** or **Download all files**. |
 | **Read and export results** | Open a supported marks, grades, or registration report. Search the results or download the current view as CSV. Published marks also has a course filter. |
 | **Switch layouts** | Open **AUMS Modernizer** from your browser’s extension menu to toggle the redesign. |
