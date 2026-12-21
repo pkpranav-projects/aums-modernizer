@@ -1266,7 +1266,7 @@ html.aums-modernizer-captured-shell .aums-modernizer-avatar {
 }
 
 html.aums-modernizer-captured-shell #viewphoto {
-  display: block !important;
+  display: block;
   width: 26px;
   height: 26px;
   border-radius: 6px;
@@ -1274,11 +1274,7 @@ html.aums-modernizer-captured-shell #viewphoto {
 }
 
 html.aums-modernizer-captured-shell .aums-modernizer-avatar-fallback #viewphoto {
-  visibility: hidden !important;
-}
-
-html.aums-modernizer-captured-shell .aums-modernizer-avatar:not(.aums-modernizer-avatar-fallback) #viewphoto {
-  visibility: visible !important;
+  visibility: hidden;
 }
 
 html.aums-modernizer-captured-shell .aums-modernizer-avatar-fallback::before,
@@ -1398,4 +1394,8 @@ html.aums-modernizer-captured-shell [class*="SubLevelArea"] :is(tr:hover > td, [
 html.aums-modernizer-captured-shell :is(.ui-layout-center, .outer-center, #mainDiv, iframe#maincontentframe) {
   background: var(--aum-canvas) !important;
   border-color: var(--aum-rule) !important;
+}
+
+html.aums-modernizer-captured-shell iframe#maincontentframe {
+  translate: 0 var(--aum-legacy-menu-offset, 0px);
 }

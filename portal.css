@@ -58,7 +58,8 @@ html[data-aums-scroll-content="standard"] {
   overflow-y: auto !important;
 }
 
-html[data-aums-scroll-content="standard"] body {
+html[data-aums-scroll-content="standard"] body,
+html[data-aums-scroll-content="quirks"] {
   overflow: visible !important;
 }
 
