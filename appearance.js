@@ -3,7 +3,7 @@
 
   const themes = Object.freeze({ amrita: 'Amrita', ocean: 'Ocean', forest: 'Forest', slate: 'Slate' });
   const modes = Object.freeze({ system: 'System', light: 'Light', dark: 'Dark' });
-  const defaults = Object.freeze({ modernLayout: true, theme: 'amrita', mode: 'system' });
+  const defaults = Object.freeze({ modernLayout: true, theme: 'amrita', mode: 'light' });
   const keys = Object.keys(defaults);
   const system = matchMedia('(prefers-color-scheme: dark)');
 
@@ -45,7 +45,7 @@
       if (relevant) notify();
     });
     system.addEventListener('change', () => {
-      if (current.mode === 'system' || current.mode === undefined) notify();
+      if (current.mode === 'system') notify();
     });
     chrome.storage.local.get(keys).then((stored) => {
       for (const key of keys) {

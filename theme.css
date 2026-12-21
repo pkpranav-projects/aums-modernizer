@@ -1252,11 +1252,52 @@ html.aums-modernizer-captured-shell :is(#setLoginUserName, #setLoginUserName *) 
   font-family: var(--aum-ui);
 }
 
+html.aums-modernizer-captured-shell .aums-modernizer-avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px !important;
+  margin: 2px 6px 0 2px;
+  border: 1px solid var(--aum-header-hover);
+  border-radius: 7px;
+  background: var(--aum-header-hover);
+}
+
 html.aums-modernizer-captured-shell #viewphoto {
+  display: block;
   width: 26px;
   height: 26px;
   border-radius: 6px;
   object-fit: cover;
+}
+
+html.aums-modernizer-captured-shell .aums-modernizer-avatar-fallback #viewphoto {
+  visibility: hidden;
+}
+
+html.aums-modernizer-captured-shell .aums-modernizer-avatar-fallback::before,
+html.aums-modernizer-captured-shell .aums-modernizer-avatar-fallback::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  margin-inline: auto;
+  background: var(--aum-header-muted);
+}
+
+html.aums-modernizer-captured-shell .aums-modernizer-avatar-fallback::before {
+  width: 7px;
+  height: 7px;
+  top: 5px;
+  border-radius: 50%;
+}
+
+html.aums-modernizer-captured-shell .aums-modernizer-avatar-fallback::after {
+  width: 14px;
+  height: 7px;
+  bottom: 5px;
+  border-radius: 8px 8px 3px 3px;
 }
 
 html.aums-modernizer-captured-shell #top_icons {
@@ -1353,4 +1394,8 @@ html.aums-modernizer-captured-shell [class*="SubLevelArea"] :is(tr:hover > td, [
 html.aums-modernizer-captured-shell :is(.ui-layout-center, .outer-center, #mainDiv, iframe#maincontentframe) {
   background: var(--aum-canvas) !important;
   border-color: var(--aum-rule) !important;
+}
+
+html.aums-modernizer-captured-shell iframe#maincontentframe {
+  translate: 0 var(--aum-legacy-menu-offset, 0px);
 }

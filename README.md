@@ -24,7 +24,7 @@
 
 ## Appearance
 
-Open **AUMS Modernizer** from your browser toolbar. Choose **Amrita**, **Ocean**, **Forest**, or **Slate** and set the mode to **Light**, **Dark**, or **System**. System follows your device setting. The selection applies to open AUMS tabs and stays in your browser. Turn off **Modern layout** in the same popup to restore the original portal appearance.
+Open **AUMS Modernizer** from your browser toolbar. Choose **Amrita**, **Ocean**, **Forest**, or **Slate** and set the mode to **Light**, **Dark**, or **System**. New installs start in Light mode, and System follows your device setting. The selected palette also colors the animated sign-in background. The selection applies to open AUMS tabs and stays in your browser. Turn off **Modern layout** in the same popup to restore the original portal appearance.
 
 ## Installation
 
