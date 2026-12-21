@@ -17,10 +17,6 @@
   const sidebarControls = new Map();
   const contentFrames = 'iframe#maincontentframe, iframe#Iframe1, iframe#sakaiframeId, iframe.portletMainIframe';
   const scrollingDefaults = new Map();
-  let sizedFrame;
-  let frameParent;
-  let frameResize;
-  let frameSizeRequest = 0;
   let enabled;
   let finder;
   let sections;
@@ -446,54 +442,6 @@
     };
   }
 
-  function scheduleFrameSize() {
-    if (frameSizeRequest) return;
-    frameSizeRequest = requestAnimationFrame(() => {
-      frameSizeRequest = 0;
-      if (!sizedFrame?.isConnected || !sizedFrame.getClientRects().length) return;
-      const viewport = document.compatMode === 'BackCompat' ? window.innerHeight : root.clientHeight;
-      const top = sizedFrame.getBoundingClientRect().top + window.scrollY;
-      const available = Math.floor(viewport - top);
-      const limit = available > 0 ? available + 'px' : '';
-      if (sizedFrame.style.getPropertyValue('--aum-frame-limit') !== limit) {
-        if (limit) sizedFrame.style.setProperty('--aum-frame-limit', limit);
-        else sizedFrame.style.removeProperty('--aum-frame-limit');
-      }
-    });
-  }
-
-  function stopFrameSizing() {
-    if (!sizedFrame) return;
-    if (frameSizeRequest) cancelAnimationFrame(frameSizeRequest);
-    frameSizeRequest = 0;
-    frameResize.disconnect();
-    window.removeEventListener('resize', scheduleFrameSize);
-    sizedFrame.removeEventListener('load', scheduleFrameSize);
-    sizedFrame.classList.remove('aums-modernizer-sized-frame');
-    sizedFrame.style.removeProperty('--aum-frame-limit');
-    sizedFrame = frameParent = undefined;
-  }
-
-  function sizeShellFrame(type) {
-    const selector = type === 'wrapper' ? 'iframe#Iframe1, iframe#sakaiframeId' :
-      (type === 'shell' || type === 'legacy-shell') ? 'iframe#maincontentframe' : '';
-    const frame = selector ? document.querySelector(selector) : null;
-    if (frame === sizedFrame && frame?.parentElement === frameParent) {
-      scheduleFrameSize();
-      return;
-    }
-    stopFrameSizing();
-    if (!frame) return;
-    sizedFrame = frame;
-    frameParent = frame.parentElement;
-    frame.classList.add('aums-modernizer-sized-frame');
-    frameResize = new ResizeObserver(scheduleFrameSize);
-    frameResize.observe(frameParent);
-    window.addEventListener('resize', scheduleFrameSize, { passive: true });
-    frame.addEventListener('load', scheduleFrameSize);
-    scheduleFrameSize();
-  }
-
   function updateCapturedLegacyHeader(banner) {
     const navigation = document.getElementById('menumaindiv');
     const brandCell = banner.querySelector('table > tbody > tr > td:first-child');
@@ -612,7 +560,6 @@
   function restore() {
     delete root.dataset.aumsModernizer;
     delete root.dataset.aumsScrollContent;
-    stopFrameSizing();
     for (const [frame, original] of scrollingDefaults) {
       if (frame.getAttribute('scrolling') === 'auto') frame.setAttribute('scrolling', original);
     }
@@ -644,7 +591,7 @@
       if (!scrollingDefaults.has(frame)) scrollingDefaults.set(frame, original);
       frame.setAttribute('scrolling', 'auto');
     }
-    if (window !== window.top && !['shell', 'legacy-shell'].includes(type)) {
+    if (window !== window.top && type !== 'shell' && type !== 'legacy-shell') {
       root.dataset.aumsScrollContent = document.compatMode === 'BackCompat' ? 'quirks' : 'standard';
     }
   }
@@ -664,7 +611,6 @@
       updateLogo();
     }
     if (type === 'legacy-shell') updateLegacyHeader();
-    sizeShellFrame(type);
     if (type === 'home' || type === 'course' || type === 'resources') {
       updateFinder(updateCourses());
     }

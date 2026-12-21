@@ -66,31 +66,21 @@ html[data-aums-scroll-content="quirks"] body {
   overflow-y: auto !important;
 }
 
-html[data-aums-modernizer] iframe.aums-modernizer-sized-frame {
-  display: block;
-  box-sizing: border-box;
-  max-block-size: var(--aum-frame-limit, none) !important;
-}
-
-html[data-aums-modernizer="shell"] iframe.aums-modernizer-sized-frame {
-  min-block-size: 0 !important;
-}
-
 html[data-aums-modernizer] :is(.Mrphs-sitesNav, #topnav) {
   background-color: var(--aum-canvas) !important;
 }
 
 html[data-aums-modernizer="home"] #topnav {
   display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
   flex: 0 0 100%;
   grid-column: 1 / -1;
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
   align-items: stretch;
-  gap: 8px;
-  padding: 8px clamp(12px, 1.5vw, 20px) 12px;
+  gap: 8px 10px;
+  padding: 10px clamp(12px, 2vw, 24px) 17px;
   margin: 0;
   list-style: none;
 }
@@ -110,7 +100,7 @@ html[data-aums-modernizer] #topnav > li.Mrphs-sitesNav__menuitem {
 html[data-aums-modernizer="home"] #topnav > li.Mrphs-sitesNav__menuitem {
   display: flex;
   align-items: center;
-  min-height: 46px;
+  min-height: 54px;
   padding-inline: 6px;
 }
 
@@ -158,11 +148,11 @@ html[data-aums-modernizer] #topnav a.link-container:has(.aums-modernizer-label) 
   flex: 1 1 auto;
   align-items: center;
   min-width: 0;
-  min-height: 44px;
+  min-height: 50px;
   height: auto !important;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 5px 6px;
+  padding: 7px 6px;
   background: transparent !important;
   color: var(--aum-ink) !important;
   border: 0 !important;
@@ -186,7 +176,7 @@ html[data-aums-modernizer] .aums-modernizer-finder {
   align-items: center;
   justify-content: space-between;
   gap: 8px 18px;
-  padding: 10px clamp(12px, 1.5vw, 20px) 6px;
+  padding: 16px clamp(12px, 2vw, 24px) 10px;
   background: var(--aum-canvas);
   color: var(--aum-ink);
   font: 14px/1.4 var(--aum-ui);
@@ -204,14 +194,14 @@ html[data-aums-modernizer] .aums-modernizer-finder-summary {
 
 html[data-aums-modernizer] .aums-modernizer-finder-heading {
   margin: 0;
-  font: 600 clamp(19px, 1.5vw, 24px)/1.2 var(--aum-ui);
+  font: 500 clamp(23px, 2.5vw, 32px)/1.15 var(--aum-ui);
   letter-spacing: -.025em;
 }
 
 html[data-aums-modernizer] .aums-modernizer-search {
   max-width: 100%;
   width: min(265px, 76vw);
-  min-height: 36px;
+  min-height: 40px;
   padding: 6px 10px;
   border: 1px solid var(--aum-control);
   border-radius: 6px;

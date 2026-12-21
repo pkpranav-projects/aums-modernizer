@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AUMS Modernizer",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Personalize the Amrita Coimbatore portal with coordinated light and dark themes.",
   "permissions": [
     "storage",
