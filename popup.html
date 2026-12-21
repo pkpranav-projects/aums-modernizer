@@ -4,26 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AUMS Modernizer</title>
+  <link rel="stylesheet" href="appearance.css">
   <link rel="stylesheet" href="popup.css">
+  <script src="appearance.js" defer></script>
   <script src="popup.js" defer></script>
 </head>
 <body>
   <main>
     <header>
-      <img src="icons/48.png" alt="" width="38" height="38">
+      <img src="icons/48.png" alt="" width="40" height="40">
       <div>
         <h1>AUMS Modernizer</h1>
-        <p>Amrita · Coimbatore</p>
+        <p>Appearance</p>
       </div>
     </header>
-    <label class="setting">
-      <span>
-        <strong>Modern layout</strong>
-        <small>Turn off to restore the original portal.</small>
-      </span>
-      <input id="modern-layout" type="checkbox" aria-describedby="status" disabled>
+    <section class="preview" aria-label="Theme preview">
+      <div class="preview-sidebar"></div>
+      <div class="preview-content">
+        <span class="preview-line"></span>
+        <div class="preview-cards"><span></span><span></span></div>
+      </div>
+    </section>
+    <label class="toggle">
+      <span>Modern layout</span>
+      <input id="modern-layout" type="checkbox" disabled>
     </label>
-    <p id="status" role="status"></p>
+    <div class="choices">
+      <label>Theme<select id="theme" disabled></select></label>
+      <label>Mode<select id="mode" disabled></select></label>
+    </div>
+    <p id="status" role="status">Loading appearance settings…</p>
   </main>
 </body>
 </html>

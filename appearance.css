@@ -1,0 +1,66 @@
+/* Each palette supplies separate accents for light and dark surfaces. */
+html[data-aums-theme] {
+  --aum-brand: #9b214e;
+  --aum-brand-dark: #f49aba;
+  --aum-canvas: #f6f5f8;
+  --aum-paper: #fff;
+  --aum-surface: #f0eef3;
+  --aum-ink: #22212b;
+  --aum-muted: #555365;
+  --aum-rule: #dbd8e2;
+  --aum-control: #777486;
+  --aum-warning-bg: #fff2cf;
+  --aum-warning-ink: #704600;
+  --aum-header-ink: #fff;
+  --aum-header-muted: #e0dce9;
+  --aum-shadow: 0 6px 22px #261c3918;
+  --aum-on-action: #fff;
+  --aum-radius: 12px;
+  --aum-ui: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+html[data-aums-theme="ocean"] {
+  --aum-brand: #075b96;
+  --aum-brand-dark: #8acbff;
+}
+
+html[data-aums-theme="forest"] {
+  --aum-brand: #1d674c;
+  --aum-brand-dark: #89dfb6;
+}
+
+html[data-aums-theme="slate"] {
+  --aum-brand: #514583;
+  --aum-brand-dark: #beb2ff;
+}
+
+html[data-aums-theme][data-aums-mode="dark"] {
+  --aum-canvas: #12131a;
+  --aum-paper: #1d202a;
+  --aum-surface: #262937;
+  --aum-ink: #f3f2f8;
+  --aum-muted: #bcb9cc;
+  --aum-rule: #3c4052;
+  --aum-control: #85899e;
+  --aum-warning-bg: #43331b;
+  --aum-warning-ink: #ffda91;
+  --aum-shadow: 0 8px 22px #0005;
+  --aum-on-action: #12131a;
+  color-scheme: dark;
+}
+
+html[data-aums-theme] {
+  --aum-accent: var(--aum-brand);
+  --aum-action: var(--aum-accent);
+  --aum-tint: color-mix(in srgb, var(--aum-accent) 13%, var(--aum-paper));
+  --aum-hover: color-mix(in srgb, var(--aum-accent) 7%, var(--aum-paper));
+  --aum-dark: color-mix(in srgb, var(--aum-brand) 27%, #191823);
+  --aum-header-hover: color-mix(in srgb, white 12%, var(--aum-dark));
+  --aum-focus: var(--aum-accent);
+  --aum-nav: var(--aum-paper);
+}
+
+html[data-aums-theme][data-aums-mode="dark"] {
+  --aum-accent: var(--aum-brand-dark);
+}

@@ -1,16 +1,3 @@
-html[data-aums-modernizer] {
-  --aum-accent: #71304e;
-  --aum-ink: #29242b;
-  --aum-muted: #625964;
-  --aum-canvas: #f6f4f2;
-  --aum-nav: #fcfaf9;
-  --aum-rule: #e4dce1;
-  --aum-tint: #f5eaf0;
-  --aum-hover: #f8f0f4;
-  --aum-dark: #30232e;
-  --aum-control: #b4a4ae;
-}
-
 /* JSP shell navigation */
 html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar, .page-sidebar-menu, .page-sidebar-menu > li) {
   background: var(--aum-nav) !important;
@@ -141,7 +128,7 @@ html[data-aums-modernizer] #topnav > li.Mrphs-sitesNav__menuitem:is(.active, .se
   .Mrphs-sitesNav__menuitem--active, .Mrphs-sitesNav__menuitem--current, .Mrphs-sitesNav__menuitem--selected,
   :has(> a[aria-current]:not([aria-current="false"]))) {
   background: var(--aum-tint) !important;
-  border-color: #c8adbb !important;
+  border-color: var(--aum-control) !important;
 }
 
 html:is([data-aums-modernizer="course"], [data-aums-modernizer="resources"]) .aums-modernizer-finder-heading {
@@ -166,7 +153,7 @@ html[data-aums-modernizer] :is(.Mrphs-sitesNav, #topnav) :is(.dropdown-menu, ul.
 html[data-aums-modernizer] #topnav > li ul {
   border: 1px solid var(--aum-rule) !important;
   border-radius: 8px !important;
-  box-shadow: 0 12px 25px #30232e26 !important;
+  box-shadow: var(--aum-shadow) !important;
 }
 
 html[data-aums-modernizer] :is(.Mrphs-toolsNav, .Mrphs-toolsNav__menu, #toolMenu, #toolMenuWrap, #topnav > li ul)
@@ -229,7 +216,7 @@ html[data-aums-modernizer] :is(.Mrphs-toolTitleNav, .Mrphs-toolBody, .portletBod
 html[data-aums-modernizer] :is(.Mrphs-toolTitleNav, .Mrphs-toolBody, .portletBody, .portlet) .btn-primary {
   background-color: var(--aum-accent) !important;
   border-color: var(--aum-accent) !important;
-  color: white !important;
+  color: var(--aum-on-action) !important;
   border-radius: 6px;
 }
 
@@ -237,7 +224,7 @@ html[data-aums-modernizer] :is(.Mrphs-toolBody, .portletBody, .portlet)
   :is(.alert-info, .sak-banner-info, .information) {
   background: var(--aum-tint) !important;
   color: var(--aum-ink) !important;
-  border-color: #c8adbb !important;
+  border-color: var(--aum-control) !important;
   border-radius: 5px;
 }
 
@@ -256,13 +243,13 @@ html[data-aums-modernizer] :is(.Mrphs-toolBody, .portletBody, .portlet)
 
 /* Keep the native fixed-header height, menus and notification positioning. */
 html[data-aums-modernizer="shell"] .page-header.navbar {
-  background: #251c27 !important;
-  border-bottom: 1px solid #4b3a4b;
-  box-shadow: 0 2px 8px #21192424;
+  background: var(--aum-dark) !important;
+  border-bottom: 1px solid var(--aum-rule);
+  box-shadow: var(--aum-shadow);
 }
 
 html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li > a {
-  color: #fff8fb !important;
+  color: var(--aum-header-ink) !important;
   background: transparent !important;
 }
 
@@ -272,17 +259,17 @@ html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li > a >
 
 html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li.open > a,
 html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li > a:is(:hover, :focus-visible) {
-  background: #493547 !important;
+  background: var(--aum-header-hover) !important;
 }
 
 html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li > a:focus-visible {
-  outline: 2px solid #f5c6dc !important;
+  outline: 2px solid var(--aum-header-ink) !important;
   outline-offset: -2px;
 }
 
 html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li > a .badge {
-  background: #a04e75 !important;
-  color: #fff !important;
+  background: var(--aum-action) !important;
+  color: var(--aum-on-action) !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -341,21 +328,21 @@ html[data-aums-modernizer="shell"] .page-header #navbar > .navbar-nav > li > a .
     text-overflow: ellipsis;
     white-space: nowrap;
     font: 600 12px/1.4 var(--aum-ui);
-    color: #fff8fb !important;
+    color: var(--aum-header-ink) !important;
   }
 
   html[data-aums-modernizer="shell"] #profileDetails > .curTimeToDisplay {
     font-size: 11px;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
-    color: #d8c5d6 !important;
+    color: var(--aum-header-muted) !important;
   }
 
   html[data-aums-modernizer="shell"] .page-header-inner > .verticalLine {
     flex: 0 0 1px;
     width: 1px !important;
     height: 28px !important;
-    background: #604c60 !important;
+    background: var(--aum-header-hover) !important;
     border: 0 !important;
   }
 
@@ -569,8 +556,8 @@ html[data-aums-modernizer="shell"] #navbar-menu li.heading > h3 {
 
 html[data-aums-modernizer="shell"] #menuTabId > li.active > a,
 html[data-aums-modernizer="shell"] #navbar-menu .page-sidebar-menu > li.active > a {
-  color: #a4123f !important;
-  background: #f8e8ee !important;
+  color: var(--aum-accent) !important;
+  background: var(--aum-tint) !important;
 }
 
 html[data-aums-modernizer="shell"] body:not(.page-sidebar-closed)
@@ -686,7 +673,7 @@ html[data-aums-modernizer="report"] .aums-modernizer-report-table tr > :is(th, t
 }
 
 html[data-aums-modernizer="report"] .aums-modernizer-report-table tr:nth-child(2n) > td {
-  background-color: #faf7f9;
+  background-color: var(--aum-surface);
 }
 
 html[data-aums-modernizer="report"] .aums-modernizer-report-table .aums-modernizer-header-row > :is(th, td) {
@@ -717,8 +704,8 @@ html[data-aums-modernizer="report"] .aums-modernizer-report-table tr > :first-ch
 }
 
 html[data-aums-modernizer="report"] .aums-modernizer-report-table .aums-modernizer-np {
-  background: #fbf0d4 !important;
-  color: #714800;
+  background: var(--aum-warning-bg) !important;
+  color: var(--aum-warning-ink);
 }
 
 html[data-aums-modernizer="report"] :is(.aums-modernizer-row-filtered, .aums-modernizer-column-filtered) {
@@ -799,7 +786,7 @@ html:is([data-aums-modernizer="jsp"], [data-aums-modernizer="report"])
 }
 
 html:is([data-aums-modernizer="jsp"], [data-aums-modernizer="report"]) .portlet.light.bordered {
-  box-shadow: 0 2px 8px #30232e0d;
+  box-shadow: var(--aum-shadow);
 }
 
 html:is([data-aums-modernizer="jsp"], [data-aums-modernizer="report"])
@@ -816,11 +803,410 @@ html:is([data-aums-modernizer="jsp"], [data-aums-modernizer="report"]) .dataTabl
 html:is([data-aums-modernizer="jsp"], [data-aums-modernizer="report"])
   :is(.select2-container--bootstrap .select2-results__option--highlighted, .dataTables_paginate .pagination > .active > a) {
   background: var(--aum-accent) !important;
-  color: #fff !important;
+  color: var(--aum-on-action) !important;
 }
 
 @media (max-width: 520px) {
   html:is([data-aums-modernizer="course"], [data-aums-modernizer="resources"]) #topnav {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
   }
+}
+
+/* Structural surfaces shared by AUMS JSP pages and Sakai tools. */
+html[data-aums-modernizer] body {
+  background-color: var(--aum-canvas);
+  color: var(--aum-ink);
+  font-family: var(--aum-ui);
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolBody, .portletBody, .portlet.light.bordered, .Mrphs-classInfo) {
+  border-color: var(--aum-rule) !important;
+  border-radius: var(--aum-radius);
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolTitleNav, .portlet-title, .aums-modernizer-resource-bar, .aums-modernizer-report-bar) {
+  border-color: var(--aum-rule) !important;
+}
+
+html[data-aums-modernizer] :is(.Mrphs-toolBody, .portletBody, .portlet, .Mrphs-pagebody, #content, .aums-modernizer-course-sections)
+  a[href]:not(.btn-primary, .btn-danger, .btn-warning, .btn-success) {
+  color: var(--aum-accent);
+}
+
+html[data-aums-modernizer] :is(.portlet, .Mrphs-toolBody, .portletBody, .aums-modernizer-course-sections)
+  :is(input:not([type]), input[type="search"], input[type="text"], input[type="number"], input[type="date"], select, textarea) {
+  background-color: var(--aum-paper);
+  color: var(--aum-ink);
+  border-color: var(--aum-control);
+}
+
+html[data-aums-theme] :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--aum-action);
+}
+
+html[data-aums-modernizer] :is(.aums-modernizer-finder-heading, .aums-modernizer-results-title) {
+  letter-spacing: -.025em;
+  font-weight: 680;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"]
+  :is(.page-content, .Mrphs-siteHierarchy, .Mrphs-hierarchy-item, .Mrphs-classInfo, .breadcrumb, .well,
+      .panel, .panel-heading, .panel-body, .modal-content, .modal-header, .modal-footer, .dropdown-menu,
+      .select2-dropdown, .select2-selection, .dataTables_wrapper .dataTables_filter input) {
+  background-color: var(--aum-paper) !important;
+  border-color: var(--aum-rule) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"]
+  :is(.table, .sakai-table, .listHier, .dataTable) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+  background-color: var(--aum-paper) !important;
+  border-color: var(--aum-rule) !important;
+  color: var(--aum-ink);
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"]
+  :is(.table, .sakai-table, .listHier, .dataTable) > thead > tr > th {
+  background-color: var(--aum-tint) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"]
+  :is(.table, .sakai-table, .listHier, .dataTable) > tbody > tr:hover > :is(td, th) {
+  background-color: var(--aum-hover) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"]
+  :is(.table, .sakai-table, .listHier, .dataTable) .aums-modernizer-np {
+  background-color: var(--aum-warning-bg) !important;
+  color: var(--aum-warning-ink);
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"]
+  :is(.text-muted, .help-block, .pagination > li.disabled > a, .portlet .control-label) {
+  color: var(--aum-muted) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"] .portlet :is(.lbl-style, .select2-selection) {
+  background-color: var(--aum-paper) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer] :is(.aums-modernizer-search, .form-control)::placeholder {
+  color: var(--aum-muted);
+  opacity: 1;
+}
+
+html[data-aums-modernizer] #loginLink1[href] {
+  color: var(--aum-accent);
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"]
+  :is(.aums-modernizer-course-section, .Mrphs-toolTitleNav__link, .dropdown-menu > li > a) {
+  color: var(--aum-accent) !important;
+}
+
+html[data-aums-modernizer="legacy-shell"] body {
+  margin: 0;
+}
+
+html[data-aums-modernizer="legacy-shell"] :is(.aums-studio-legacy-banner-table, .aums-studio-legacy-banner, .aums-studio-legacy-banner td) {
+  background: var(--aum-dark) !important;
+  color: var(--aum-header-ink) !important;
+  border: 0 !important;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-banner-table {
+  border-spacing: 0;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-banner > td {
+  padding-block: 4px;
+  vertical-align: middle;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-banner :is(font, .aums-studio-legacy-action-label) {
+  color: inherit !important;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 2px 3px;
+  padding: 4px 8px;
+  border: 1px solid var(--aum-header-hover) !important;
+  border-radius: 7px;
+  background: transparent !important;
+  color: var(--aum-header-ink) !important;
+  vertical-align: middle;
+  text-decoration: none;
+  font: 600 12px/1.2 var(--aum-ui);
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-action:is(:hover, :focus-visible) {
+  background: var(--aum-header-hover) !important;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-action img {
+  max-height: 20px;
+  max-width: 26px;
+  object-fit: contain;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-original-brand {
+  display: none !important;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 3px 12px;
+  background: var(--aum-dark);
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-brand {
+  border-radius: 7px;
+  padding: 6px 9px;
+  color: var(--aum-header-ink) !important;
+  font: 700 17px/1.2 var(--aum-ui);
+  text-decoration: none;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-brand:focus-visible {
+  outline-color: var(--aum-header-ink) !important;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-brand:hover {
+  background: var(--aum-header-hover);
+}
+
+html[data-aums-modernizer="legacy-shell"] td.aums-studio-legacy-banner {
+  position: relative;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-controls-inline {
+  position: absolute;
+  inset: 0 auto 0 8px;
+  min-height: 0;
+  z-index: 2;
+  padding: 0;
+  background: transparent;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-banner-surface {
+  background: var(--aum-dark) !important;
+  border-color: var(--aum-dark) !important;
+  color: var(--aum-header-ink) !important;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-nav-surface {
+  background: var(--aum-paper) !important;
+  border-color: var(--aum-rule) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-frame-cell {
+  background: var(--aum-canvas) !important;
+  border-color: var(--aum-rule) !important;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-frame-cell iframe#maincontentframe {
+  border: 0;
+  max-width: 100%;
+}
+
+html[data-aums-modernizer="legacy-shell"] :is(.aums-studio-legacy-nav, .aums-studio-legacy-nav > td) {
+  background: var(--aum-paper) !important;
+  color: var(--aum-ink) !important;
+  border: 0 !important;
+  border-block-end: 1px solid var(--aum-rule) !important;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-nav > td {
+  padding: 5px 8px;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-nav :is(font, span) {
+  color: inherit !important;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-nav :is(a, button, [role="menuitem"], td[onclick], div[onclick]) {
+  color: var(--aum-ink) !important;
+  background: transparent !important;
+  border-radius: 6px;
+  font: 600 13px/1.4 var(--aum-ui);
+  padding: 5px 8px;
+  text-decoration: none;
+}
+
+html[data-aums-modernizer="legacy-shell"] .aums-studio-legacy-nav :is(a, button, [role="menuitem"]):is(:hover, :focus-visible) {
+  background: var(--aum-tint) !important;
+}
+
+html[data-aums-modernizer="legacy-page"] {
+  background: var(--aum-canvas);
+}
+
+html[data-aums-modernizer="legacy-page"] body {
+  background: var(--aum-canvas) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer="legacy-page"] :is(fieldset, form table, form td[bgcolor]) {
+  background-color: var(--aum-paper) !important;
+  border-color: var(--aum-rule) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer="legacy-page"] :is(fieldset, .table) {
+  border-radius: var(--aum-radius);
+}
+
+html[data-aums-modernizer="legacy-page"] :is(form th, legend) {
+  background: var(--aum-tint) !important;
+  border-color: var(--aum-rule) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer="legacy-page"] :is(form a[href], .caption) {
+  color: var(--aum-accent) !important;
+}
+
+html[data-aums-modernizer="legacy-page"] :is(form select, form textarea, form input[type="text"], form input[type="search"]) {
+  min-height: 30px;
+  border: 1px solid var(--aum-control) !important;
+  border-radius: 6px;
+  background: var(--aum-paper) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer="legacy-page"] :is(th, legend, td) :is(font[color], span[style*="color" i]) {
+  color: inherit !important;
+}
+
+html[data-aums-modernizer] .Mrphs-container:has(> .Mrphs-sitesNav),
+html[data-aums-modernizer] .aums-modernizer-course-bar-layout {
+  background: var(--aum-canvas) !important;
+}
+
+/* Match the native dashboard chrome and embedded widgets to the active palette. */
+html[data-aums-modernizer="wrapper"][data-aums-mode="dark"],
+html[data-aums-modernizer="wrapper"][data-aums-mode="dark"] :is(
+  body, form, fieldset, .portlet, .grid-stack, .grid-stack-item, .grid-stack-item-content
+) {
+  background: var(--aum-paper) !important;
+  color: var(--aum-ink) !important;
+  border-color: var(--aum-rule) !important;
+}
+
+html[data-aums-modernizer="wrapper"] :is(iframe#Iframe1, iframe#sakaiframeId) {
+  display: block;
+  border: 0 !important;
+  max-width: 100%;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"] :is(
+  #sitesNavWrapper, #siteNavWrapper, #content, #toolMenuWrap,
+  .aums-modernizer-course-bar-layout, .Mrphs-sitesNav, .Mrphs-sitesNav__menu,
+  .Mrphs-mainContent, .Mrphs-pagebody, .Mrphs-pageColumns, .Mrphs-toolColumn,
+  .Mrphs-siteHierarchy, .Mrphs-toolTitleNav, .Mrphs-toolBody, .portletBody, .portlet,
+  .card, .card-header, .card-body, .list-group-item, .table-responsive, .form-control
+) {
+  background-color: var(--aum-paper) !important;
+  background-image: none !important;
+  border-color: var(--aum-rule) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"]
+  :is(.page-sidebar, #navbar-menu) .sidebar-toggler {
+  background: var(--aum-surface) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"]
+  :is(.page-sidebar, #navbar-menu) .sidebar-toggler > span {
+  border-color: var(--aum-muted) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"] :is(
+  .Mrphs-sakai-motd, .Mrphs-sakai-announcements, .Mrphs-sakai-html, [data-tool-id="sakai.motd"]
+) :is(p, div, span, font, strong, b, em, h1, h2, h3, h4, h5, h6, li, td):not(a *) {
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"] :is(
+  .Mrphs-sakai-motd, .Mrphs-sakai-announcements, .Mrphs-sakai-html, [data-tool-id="sakai.motd"]
+) :is([bgcolor], [style*="background" i]):not(img, svg, video, iframe, a, button, [role="button"]) {
+  background-color: transparent !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"] :is(
+  .Mrphs-sakai-motd, .Mrphs-sakai-announcements, .Mrphs-sakai-html, [data-tool-id="sakai.motd"]
+) a[href] :is(span, font, strong, b, em, i, svg) {
+  color: inherit !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"]
+  :is(.Mrphs-toolTitleNav, .Mrphs-sakai-schedule, .Mrphs-sakai-motd, .portletBody, .calendar, .fc)
+  :is(.btn, .btn-default, .btn-secondary, .button, .navIntraTool a, [role="tab"], .fc-button):not(.btn-primary, .btn-success, .btn-danger, .btn-warning) {
+  background: var(--aum-surface) !important;
+  border-color: var(--aum-rule) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"]
+  :is(.Mrphs-toolTitleNav, .Mrphs-sakai-schedule) :is(a, button) :is(i, svg, [class*="icon"], [class*="fa-"]) {
+  color: inherit !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"] :is(.fc, .Mrphs-sakai-schedule, .calendar, #calendar) {
+  --fc-page-bg-color: var(--aum-paper);
+  --fc-neutral-bg-color: var(--aum-surface);
+  --fc-neutral-text-color: var(--aum-muted);
+  --fc-border-color: var(--aum-rule);
+  --fc-today-bg-color: var(--aum-tint);
+  --fc-button-text-color: var(--aum-ink);
+  --fc-button-bg-color: var(--aum-surface);
+  --fc-button-border-color: var(--aum-rule);
+  --fc-button-hover-bg-color: var(--aum-tint);
+  --fc-button-hover-border-color: var(--aum-control);
+  --fc-button-active-bg-color: var(--aum-tint);
+  --fc-button-active-border-color: var(--aum-accent);
+  background-color: var(--aum-paper) !important;
+  border-color: var(--aum-rule) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"] :is(.fc, .Mrphs-sakai-schedule, .calendar, #calendar)
+  :is(th, td, .fc-daygrid-day-frame, .fc-daygrid-day-bg, .fc-bg, .fc-scrollgrid-section) {
+  background-color: var(--aum-paper) !important;
+  border-color: var(--aum-rule) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"] :is(.fc, .Mrphs-sakai-schedule, .calendar, #calendar)
+  :is(.fc-col-header-cell, .fc-day-header, th) {
+  background-color: var(--aum-surface) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"] :is(.fc, .Mrphs-sakai-schedule, .calendar, #calendar)
+  :is(.fc-today, .fc-day-today, .today, .calToday, .ui-state-highlight, td[aria-selected="true"], [aria-current="date"]),
+html[data-aums-modernizer][data-aums-mode="dark"] :is(.fc, .Mrphs-sakai-schedule, .calendar, #calendar)
+  :is(.fc-today, .fc-day-today, .today, .calToday) :is(.fc-daygrid-day-frame, .fc-daygrid-day-bg) {
+  background-color: var(--aum-tint) !important;
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"] :is(.fc, .Mrphs-sakai-schedule, .calendar, #calendar)
+  :is(.fc-daygrid-day-number, .fc-day-number, .fc-col-header-cell-cushion, .calDay a, td a:not([class*="event"])) {
+  color: var(--aum-ink) !important;
+}
+
+html[data-aums-modernizer][data-aums-mode="dark"] :is(.fc, .Mrphs-sakai-schedule, .calendar, #calendar)
+  :is(.fc-other-month, .fc-day-other, .otherMonth) :is(a, span) {
+  color: var(--aum-muted) !important;
+  opacity: 1;
 }

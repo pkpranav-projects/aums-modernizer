@@ -9,17 +9,20 @@
   ]);
   const shellPath = '/aums/Jsp/Core_Common/index.jsp';
   const homePath = shellPath + '?task=off';
+  const staffHomePath = '/aums/Jsp/DefineComponent/StaffHomePage.jsp';
   const courseSelector = '#topnav li.Mrphs-sitesNav__menuitem a.link-container[title], #selectSiteModal .fav-sites-entry a[title][href]';
   const toolLinks = '.Mrphs-toolsNav__menu a[href], #toolMenu a[href], #toolMenuWrap a[href], .Mrphs-sitesNav__submenu a[href]';
   const sitePath = /^\/portal\/site\/((?!~|%7e)[^/]+)(?:\/|$)/i;
   const replacedLabels = new Map();
   const sidebarControls = new Map();
-  let enabled = true;
+  let enabled;
   let finder;
   let sections;
   let logoLink;
   let observer;
   let pending = false;
+  let legacyHeader;
+  const appearance = globalThis.AumsAppearance;
 
   const tidy = (value) => (value || '').replace(/\s+/g, ' ').trim();
 
@@ -30,20 +33,89 @@
     return node;
   }
 
+  function findLegacyNav() {
+    const labels = /^(registration|exam scores|fees?|dues|personal|library|opac)$/i;
+    const groups = new Map();
+    for (const node of document.querySelectorAll('a, button, td, [role="menuitem"], div, span')) {
+      const text = tidy(node.textContent);
+      if (!labels.test(text)) continue;
+      for (const selector of ['tr', 'nav, [role="menubar"], ul', '[id*="menu" i], [class~="menu"]']) {
+        const group = node.closest(selector);
+        if (!group) continue;
+        if (!groups.has(group)) groups.set(group, new Set());
+        groups.get(group).add(text.toLowerCase());
+      }
+    }
+    return [...groups].find(([, names]) => names.size >= 3 && names.has('registration'))?.[0];
+  }
+
+  const legacyActionSelector = 'a[href], button, input[type="image"], [role="button"], [onclick]';
+
+  function findLegacyBanner(nav) {
+    const beforeNav = (node) => !nav || Boolean(nav.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_PRECEDING);
+    const rows = [...document.querySelectorAll('tr')].filter(beforeNav);
+    let best;
+    let bestScore = 0;
+    for (const row of rows) {
+      if (nav && row.contains(nav)) continue;
+      const welcome = /\bwelcome\b/i.test(tidy(row.textContent));
+      const brand = [...row.querySelectorAll('img, [background]')].some((node) =>
+        /amrita|academic management|aums/i.test(
+          [node.getAttribute('alt'), node.title, node.getAttribute('src'), node.getAttribute('background')].join(' ')));
+      const actions = row.querySelectorAll(legacyActionSelector).length;
+      if (!(welcome || brand) || (!welcome && actions < 2)) continue;
+      const score = (welcome ? 8 : 0) + (brand ? 4 : 0) + Math.min(actions, 8);
+      if (score > bestScore || (score === bestScore && best?.contains(row))) {
+        best = row;
+        bestScore = score;
+      }
+    }
+    return best;
+  }
+
+  function legacyShellBands() {
+    const frame = document.querySelector('iframe#maincontentframe');
+    const content = frame?.closest('td');
+    const table = content?.closest('table');
+    if (!table) return {};
+    const frameBox = frame.getBoundingClientRect();
+    if (frameBox.width < 220) return {};
+    const bands = [...table.querySelectorAll('td')].filter((cell) => {
+      if (cell === content || cell.closest('table') !== table) return false;
+      const box = cell.getBoundingClientRect();
+      return box.width >= frameBox.width * .7 && box.height >= 14 && box.height <= 75 &&
+        box.bottom <= frameBox.top + 2 && frameBox.top - box.top <= 160;
+    }).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+    if (bands.length < 2) return {};
+    return { banner: bands[0], nav: bands[1], content };
+  }
+
+  function inShellFrame(path) {
+    if (path === shellPath) return true;
+    if (window === window.top || !document.referrer) return false;
+    const parent = new URL(document.referrer);
+    return parent.origin === location.origin && parent.pathname === shellPath;
+  }
+
   function pageType(path) {
-    if (!path.startsWith('/aums/Jsp/') && path !== '/portal' && !path.startsWith('/portal/')) return '';
+    if (!path.startsWith('/aums/Jsp/') && !['/portal', '/index.jsp'].includes(path) && !path.startsWith('/portal/')) return '';
     if (/(?:profile|password|account|\/logout|\/login|\/site\/(?:~|%7e))/i.test(path) ||
         document.querySelector('#profile2, #profile, .profile2, .Mrphs-sakai-profile2, [data-tool-id^="sakai.profile"]')) return '';
     if (document.querySelector('input[type="password"]')) return '';
+    if ((path === '/index.jsp' && document.querySelector('iframe#sakaiframeId')) ||
+        (path === staffHomePath && document.querySelector('iframe#Iframe1'))) return 'wrapper';
     if (path === shellPath && document.querySelector('.page-header') &&
         document.querySelector('.page-sidebar-menu') && document.querySelector('iframe#maincontentframe')) {
       return 'shell';
     }
+    if (inShellFrame(path) && (legacyShellBands().banner || findLegacyNav() || findLegacyBanner())) return 'legacy-shell';
     if (reportHeaders(path) && document.querySelector('#ir-generated-fieldset')) {
       return 'report';
     }
     if (path.startsWith('/aums/Jsp/') && window !== window.top &&
         document.querySelector('.portlet #ir-generated-fieldset, body.bodyBg .portlet.light.bordered')) return 'jsp';
+    if (path.startsWith('/aums/Jsp/') && document.body?.matches('.bodyBg') &&
+        document.querySelector('form :is(fieldset, table)')) return 'legacy-page';
     if (path.startsWith('/portal/') && document.querySelector('form#showForm table') &&
         document.querySelector('form#showForm input[name="collectionId"]')) return 'resources';
     if (path.startsWith('/portal/') && document.querySelector('body.Mrphs-container[class*="Mrphs-sakai-"] .portletBody')) return 'tool';
@@ -299,11 +371,11 @@
 
   function openHomeFromLogo(event) {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const home = document.querySelector('#top_home > a:not([data-toggle="dropdown"])');
-    if (!home || home === event.currentTarget) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    home.click();
+    const home = document.querySelector('#top_home > a:not([data-toggle="dropdown"])');
+    if (home && home !== event.currentTarget) home.click();
+    else window.top.location.assign(homePath);
   }
 
   function restoreLogo() {
@@ -327,6 +399,88 @@
     node.addEventListener('click', openHomeFromLogo, true);
   }
 
+  function removeLegacyHeader() {
+    if (!legacyHeader) return;
+    for (const [node, name] of legacyHeader.marked) node.classList.remove(name);
+    for (const label of legacyHeader.labels) label.remove();
+    legacyHeader.controls?.remove();
+    legacyHeader = undefined;
+  }
+
+  function updateLegacyHeader() {
+    const bands = legacyShellBands();
+    const nav = bands.nav || findLegacyNav();
+    const banner = bands.banner || findLegacyBanner(nav);
+    if (!nav && !banner) return;
+    if (!legacyHeader || legacyHeader.nav !== nav || legacyHeader.banner !== banner) {
+      removeLegacyHeader();
+      const marked = [];
+      const labels = [];
+      const mark = (node, name) => {
+        if (!node) return;
+        node.classList.add(name);
+        marked.push([node, name]);
+      };
+      mark(nav, 'aums-studio-legacy-nav');
+      if (!banner && window !== window.top) {
+        legacyHeader = { nav, banner, marked, labels };
+        return;
+      }
+
+      const controls = element('div', 'aums-studio-legacy-controls');
+      const brand = element('a', 'aums-studio-legacy-brand', 'AUMS');
+      brand.href = homePath;
+      brand.target = '_top';
+      brand.setAttribute('aria-label', 'AUMS home');
+      controls.append(brand);
+
+      const brandCell = bands.banner || banner?.cells?.[0];
+      if (brandCell) {
+        mark(banner, 'aums-studio-legacy-banner');
+        const bannerTable = banner.closest('table');
+        if (nav && !bannerTable?.contains(nav)) mark(bannerTable, 'aums-studio-legacy-banner-table');
+        if (bands.banner) {
+          mark(bands.content, 'aums-studio-legacy-frame-cell');
+          const markSurfaces = (band, name) => {
+            const bounds = band.getBoundingClientRect();
+            for (const child of band.querySelectorAll('div, table, tbody, tr, td')) {
+              const box = child.getBoundingClientRect();
+              const bannerArtwork = band === banner && box.left <= bounds.left + 8 &&
+                box.width >= bounds.width * .2 && !child.querySelector('button, input, [role="button"]');
+              if ((box.width >= bounds.width * .7 || bannerArtwork) && box.height <= bounds.height + 8) mark(child, name);
+            }
+          };
+          markSurfaces(banner, 'aums-studio-legacy-banner-surface');
+          markSurfaces(nav, 'aums-studio-legacy-nav-surface');
+          markSurfaces(bands.content, 'aums-studio-legacy-frame-cell');
+          controls.classList.add('aums-studio-legacy-controls-inline');
+        }
+        for (const image of brandCell.querySelectorAll('img')) {
+          const label = [image.alt, image.title, image.getAttribute('src')].join(' ');
+          if (image.getBoundingClientRect().width >= 160 || /academic management|amrita.*logo|aums.*logo/i.test(label)) {
+            mark(image.closest('a') || image, 'aums-studio-legacy-original-brand');
+          }
+        }
+        for (const action of banner.querySelectorAll('a[href], button, [role="button"]')) {
+          if (action.classList.contains('aums-studio-legacy-original-brand')) continue;
+          mark(action, 'aums-studio-legacy-action');
+          const icon = action.querySelector('img');
+          const name = tidy(action.getAttribute('aria-label') || action.title || icon?.title || icon?.alt);
+          if (!tidy(action.textContent) && name && name.length <= 22) {
+            const label = element('span', 'aums-studio-legacy-action-label', name);
+            mark(icon, 'aums-studio-legacy-original-brand');
+            action.append(label);
+            labels.push(label);
+          }
+        }
+        brandCell.prepend(controls);
+      } else if (nav) {
+        (nav.closest('table') || nav).before(controls);
+      }
+      legacyHeader = { nav, banner, marked, labels, controls };
+    }
+  }
+
   function restore() {
     delete root.dataset.aumsModernizer;
     removeFinder();
@@ -334,6 +488,7 @@
     globalThis.AumsResources?.restore();
     globalThis.AumsReports?.restore();
     restoreLogo();
+    removeLegacyHeader();
     for (const [node, attributes] of sidebarControls) {
       node.removeEventListener('keydown', activateSidebarToggle);
       for (const [name, value] of Object.entries(attributes)) {
@@ -358,6 +513,7 @@
       updateSidebar();
       updateLogo();
     }
+    if (type === 'legacy-shell') updateLegacyHeader();
     if (type === 'home' || type === 'course' || type === 'resources') {
       updateFinder(updateCourses());
     }
@@ -409,15 +565,8 @@
     observeLayout();
   }
 
-  let receivedChange = false;
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== 'local' || !changes.modernLayout) return;
-    receivedChange = true;
-    setEnabled(changes.modernLayout.newValue);
-  });
-  chrome.storage.local.get('modernLayout').then(({ modernLayout }) => {
-    if (!receivedChange) setEnabled(modernLayout);
-  }).catch(() => {
-    if (!receivedChange) setEnabled(false);
+  appearance.watch((settings) => {
+    appearance.apply(settings);
+    if (enabled !== settings.modernLayout) setEnabled(settings.modernLayout);
   });
 })();

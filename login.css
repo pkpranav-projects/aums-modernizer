@@ -1,10 +1,10 @@
 html[data-aums-login-theme] {
-  --aum-sign-paper: #fffcfa;
-  --aum-sign-ink: #29222d;
-  --aum-sign-accent: #a4123f;
-  --aum-sign-rule: #d9cbd3;
+  --aum-sign-paper: var(--aum-paper);
+  --aum-sign-ink: var(--aum-ink);
+  --aum-sign-accent: var(--aum-accent);
+  --aum-sign-rule: var(--aum-rule);
   --aum-sign-card: min(410px, calc(100% - 28px));
-  background: var(--aum-sign-accent);
+  background: var(--aum-canvas);
 }
 
 html[data-aums-login-theme] body {
@@ -12,7 +12,7 @@ html[data-aums-login-theme] body {
   min-height: 100vh;
   margin: 0;
   padding: clamp(24px, 7vh, 65px) 0 24px;
-  background: var(--aum-sign-accent) !important;
+  background: radial-gradient(ellipse at 50% 0%, var(--aum-tint), transparent 62%), var(--aum-canvas) !important;
   color: var(--aum-sign-ink) !important;
   font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
 }
@@ -43,7 +43,7 @@ html[data-aums-login-theme] :is(.content:has(input[type="password"]),
   background: var(--aum-sign-paper) !important;
   border: 1px solid var(--aum-sign-rule) !important;
   border-radius: 14px !important;
-  box-shadow: 0 12px 30px #39233719;
+  box-shadow: var(--aum-shadow);
   color: var(--aum-sign-ink) !important;
 }
 
@@ -55,7 +55,7 @@ html[data-aums-login-theme] .content form:has(input[type="password"]) {
 html[data-aums-login-theme] :is(.content:has(input[type="password"]) :is(h1, h2, h3, .form-title), body > h1) {
   margin: 0 0 20px !important;
   color: var(--aum-sign-ink) !important;
-  font: 500 32px/1.15 Georgia, serif !important;
+  font: 650 32px/1.15 var(--aum-ui) !important;
   text-align: start;
 }
 
@@ -69,9 +69,9 @@ html[data-aums-login-theme] form:has(input[type="password"]) :is(input[name="use
   width: 100%;
   min-height: 46px;
   padding: 9px 12px !important;
-  border: 1px solid #b8a5b0 !important;
+  border: 1px solid var(--aum-control) !important;
   border-radius: 7px !important;
-  background: #fff !important;
+  background: var(--aum-paper) !important;
   color: var(--aum-sign-ink) !important;
   font: 400 15px/1.4 "Segoe UI", system-ui, sans-serif;
 }
@@ -80,8 +80,8 @@ html[data-aums-login-theme] form:has(input[type="password"])
   :is(button[type="submit"], input[type="submit"], button.btn:not([type]), .form-actions button.btn, .form-actions input.btn[type="button"]) {
   min-height: 42px;
   padding: 8px 18px !important;
-  background: var(--aum-sign-accent) !important;
-  color: #fff !important;
+  background: var(--aum-action) !important;
+  color: var(--aum-on-action) !important;
   border: 1px solid transparent !important;
   border-radius: 7px !important;
   font-weight: 650;
@@ -89,7 +89,7 @@ html[data-aums-login-theme] form:has(input[type="password"])
 
 html[data-aums-login-theme] form:has(input[type="password"])
   :is(button[type="submit"], input[type="submit"], button.btn:not([type]), .form-actions button.btn, .form-actions input.btn[type="button"]):hover {
-  background: #5a203b !important;
+  background: color-mix(in srgb, var(--aum-action) 86%, var(--aum-ink)) !important;
 }
 
 html[data-aums-login-theme] :is(.content a, form:has(input[type="password"]) a, .copyright a) {
@@ -105,14 +105,14 @@ html[data-aums-login-theme] :is(a, input, button):focus-visible {
 html[data-aums-login-theme] .copyright {
   margin: 20px auto 0 !important;
   padding-inline: 14px;
-  color: #fff4f7 !important;
+  color: var(--aum-muted) !important;
   text-align: center;
 }
 
 html[data-aums-login-theme] .copyright a {
-  color: #fff4f7 !important;
+  color: var(--aum-muted) !important;
 }
 
 html[data-aums-login-theme] .copyright a:focus-visible {
-  outline-color: #fff !important;
+  outline-color: var(--aum-on-action) !important;
 }

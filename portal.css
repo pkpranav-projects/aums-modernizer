@@ -1,16 +1,3 @@
-html[data-aums-modernizer] {
-  --aum-ink: #26232a;
-  --aum-muted: #645d67;
-  --aum-paper: #fff;
-  --aum-canvas: #f7f6f3;
-  --aum-rule: #e1dce0;
-  --aum-accent: #772c49;
-  --aum-tint: #f7eef2;
-  --aum-dark: #2c202b;
-  --aum-focus: #1556b3;
-  --aum-ui: "Segoe UI", system-ui, sans-serif;
-}
-
 html[data-aums-modernizer] :is(a[href], button, input:not([type="hidden"]), select, [role="button"], [role="combobox"], .aums-modernizer-table-region):focus-visible {
   outline: 3px solid var(--aum-focus) !important;
   outline-offset: 2px;
@@ -25,11 +12,11 @@ html:is([data-aums-modernizer="home"], [data-aums-modernizer="course"], [data-au
 
 html[data-aums-modernizer="shell"] .page-header.navbar {
   background: var(--aum-dark) !important;
-  border-bottom: 1px solid #66495c;
+  border-bottom: 1px solid var(--aum-rule);
 }
 
 html[data-aums-modernizer="shell"] .page-header .brand {
-  color: #fff;
+  color: var(--aum-header-ink);
   font: 600 16px/1.5 var(--aum-ui);
 }
 
@@ -39,11 +26,11 @@ html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper, .page-sidebar) {
 
 html[data-aums-modernizer="shell"] :is(.page-sidebar-wrapper .page-sidebar-menu, .page-sidebar .page-sidebar-menu, .page-sidebar-menu > li > a) {
   background-color: var(--aum-dark) !important;
-  color: #f8f2f6 !important;
+  color: var(--aum-header-ink) !important;
 }
 
 html[data-aums-modernizer="shell"] .page-sidebar-menu > li > a:is(:hover, [aria-expanded="true"]) {
-  background-color: #524054 !important;
+  background-color: var(--aum-header-hover) !important;
 }
 
 html[data-aums-modernizer="shell"] .page-sidebar-menu li > a {
@@ -53,7 +40,7 @@ html[data-aums-modernizer="shell"] .page-sidebar-menu li > a {
 }
 
 html[data-aums-modernizer="shell"] .page-sidebar-menu li > a:focus-visible {
-  outline-color: #a9d0ff !important;
+  outline-color: var(--aum-focus) !important;
   outline-offset: -3px;
 }
 
@@ -94,7 +81,7 @@ html[data-aums-modernizer] #topnav > li.Mrphs-sitesNav__menuitem {
   border-radius: 8px !important;
   background: var(--aum-paper) !important;
   color: var(--aum-ink) !important;
-  box-shadow: 0 1px 2px #32263312;
+  box-shadow: var(--aum-shadow);
 }
 
 html[data-aums-modernizer="home"] #topnav > li.Mrphs-sitesNav__menuitem {
@@ -105,7 +92,7 @@ html[data-aums-modernizer="home"] #topnav > li.Mrphs-sitesNav__menuitem {
 }
 
 html[data-aums-modernizer] #topnav > li.Mrphs-sitesNav__menuitem:is(:hover, :focus-within) {
-  border-color: #b88ca0 !important;
+  border-color: var(--aum-accent) !important;
 }
 
 html[data-aums-modernizer] #topnav > li.Mrphs-sitesNav__menuitem > :is(a, button):not(.link-container),
@@ -194,7 +181,7 @@ html[data-aums-modernizer] .aums-modernizer-finder-summary {
 
 html[data-aums-modernizer] .aums-modernizer-finder-heading {
   margin: 0;
-  font: 500 clamp(23px, 2.5vw, 32px)/1.15 Georgia, serif;
+  font: 500 clamp(23px, 2.5vw, 32px)/1.15 var(--aum-ui);
   letter-spacing: -.025em;
 }
 
@@ -203,7 +190,7 @@ html[data-aums-modernizer] .aums-modernizer-search {
   width: min(265px, 76vw);
   min-height: 40px;
   padding: 6px 10px;
-  border: 1px solid #aa969f;
+  border: 1px solid var(--aum-control);
   border-radius: 6px;
   background: var(--aum-paper);
   color: var(--aum-ink);
@@ -294,7 +281,7 @@ html[data-aums-modernizer] .aums-modernizer-table th {
 }
 
 html[data-aums-modernizer] .aums-modernizer-table tbody tr:hover > td {
-  background-color: #fbf6f8;
+  background-color: var(--aum-hover);
 }
 
 html[data-aums-modernizer="resources"] .specialLink :is(a, .resource-name) {
@@ -346,7 +333,7 @@ html[data-aums-modernizer="resources"] .aums-modernizer-resource-actions {
 html[data-aums-modernizer="resources"] .aums-modernizer-button {
   min-height: 40px;
   padding: 6px 12px;
-  border: 1px solid #ae929e;
+  border: 1px solid var(--aum-control);
   border-radius: 6px;
   background-color: var(--aum-paper);
   color: var(--aum-accent);
@@ -356,7 +343,7 @@ html[data-aums-modernizer="resources"] .aums-modernizer-button {
 html[data-aums-modernizer="resources"] .aums-modernizer-button.is-primary {
   border-color: var(--aum-accent);
   background-color: var(--aum-accent);
-  color: white;
+  color: var(--aum-on-action);
 }
 
 html[data-aums-modernizer="resources"] .aums-modernizer-button:disabled {

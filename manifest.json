@@ -1,43 +1,101 @@
 {
   "manifest_version": 3,
   "name": "AUMS Modernizer",
-  "version": "0.5.5",
-  "description": "A clearer, keyboard-friendly layout for Amrita Coimbatore AUMS and its Sakai course pages.",
-  "permissions": ["storage", "downloads"],
-  "background": { "service_worker": "downloads-worker.js" },
-  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "version": "0.5.6",
+  "description": "Personalize the Amrita Coimbatore portal with coordinated light and dark themes.",
+  "permissions": [
+    "storage",
+    "downloads"
+  ],
+  "background": {
+    "service_worker": "downloads-worker.js"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
   "action": {
     "default_title": "AUMS Modernizer",
     "default_popup": "popup.html"
   },
   "content_scripts": [
     {
-      "matches": ["https://aumscb.amrita.edu/cas/login*"],
-      "css": ["login.css"],
-      "js": ["login-theme.js"],
+      "matches": [
+        "https://aumscb.amrita.edu/cas/login*"
+      ],
+      "css": [
+        "appearance.css",
+        "login.css"
+      ],
+      "js": [
+        "appearance.js",
+        "login-theme.js"
+      ],
       "run_at": "document_start"
     },
     {
       "matches": [
-        "https://aumscb.amrita.edu/aums/Jsp/*"
+        "https://aumscb.amrita.edu/aums/Jsp/*",
+        "https://aumscb.amrita.edu/index.jsp*"
       ],
-      "css": ["portal.css", "theme.css"],
-      "js": ["report-tools.js", "portal.js"],
+      "css": [
+        "appearance.css",
+        "portal.css",
+        "theme.css"
+      ],
+      "js": [
+        "appearance.js",
+        "report-tools.js",
+        "portal.js"
+      ],
       "all_frames": true,
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://aumscb.amrita.edu/portal*"],
-      "exclude_matches": ["https://aumscb.amrita.edu/portal/site/~*", "https://aumscb.amrita.edu/portal/site/%7E*", "https://aumscb.amrita.edu/portal/tool/*", "https://aumscb.amrita.edu/portal/tool-reset/*", "https://aumscb.amrita.edu/portal/directtool/*"],
-      "css": ["portal.css", "theme.css"],
-      "js": ["course-catalog.js", "download-links.js", "resources.js", "portal.js"],
+      "matches": [
+        "https://aumscb.amrita.edu/portal*"
+      ],
+      "exclude_matches": [
+        "https://aumscb.amrita.edu/portal/site/~*",
+        "https://aumscb.amrita.edu/portal/site/%7E*",
+        "https://aumscb.amrita.edu/portal/tool/*",
+        "https://aumscb.amrita.edu/portal/tool-reset/*",
+        "https://aumscb.amrita.edu/portal/directtool/*"
+      ],
+      "css": [
+        "appearance.css",
+        "portal.css",
+        "theme.css"
+      ],
+      "js": [
+        "appearance.js",
+        "course-catalog.js",
+        "download-links.js",
+        "resources.js",
+        "portal.js"
+      ],
       "all_frames": true,
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://aumscb.amrita.edu/portal/tool/*", "https://aumscb.amrita.edu/portal/tool-reset/*", "https://aumscb.amrita.edu/portal/directtool/*"],
-      "css": ["portal.css", "theme.css"],
-      "js": ["download-links.js", "resources.js", "portal.js"],
+      "matches": [
+        "https://aumscb.amrita.edu/portal/tool/*",
+        "https://aumscb.amrita.edu/portal/tool-reset/*",
+        "https://aumscb.amrita.edu/portal/directtool/*"
+      ],
+      "css": [
+        "appearance.css",
+        "portal.css",
+        "theme.css"
+      ],
+      "js": [
+        "appearance.js",
+        "download-links.js",
+        "resources.js",
+        "portal.js"
+      ],
       "all_frames": true,
       "run_at": "document_idle"
     }

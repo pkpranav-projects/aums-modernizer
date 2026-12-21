@@ -1,7 +1,7 @@
 <div align="center">
   <h1>AUMS Modernizer</h1>
   <p><b>A refreshed Amrita AUMS portal for Chrome and Firefox.</b></p>
-  <p>Find your courses faster, download resources in batches, and filter marks in a full-width table.</p>
+  <p>Choose a light or dark theme, find courses faster, download resources in batches, and filter marks in a full-width table.</p>
   <p>
     <a href="#chrome"><img alt="Chrome · Load unpacked" src="https://img.shields.io/badge/Chrome-Load%20unpacked-237C4A?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white"></a>
     <a href="#firefox"><img alt="Firefox · Temporary add-on" src="https://img.shields.io/badge/Firefox-Temporary%20add--on-B84917?style=for-the-badge&amp;logo=firefoxbrowser&amp;logoColor=white"></a>
@@ -13,14 +13,18 @@
 
 ## Preview
 
-![AUMS dashboard with the collapsed sidebar, pinned course cards, search, and calendar](docs/screenshots/dashboard.jpg)
+![AUMS dashboard showing pinned course cards in Forest Dark](docs/screenshots/dashboard.jpg)
 
 | Published marks | AUMS sign-in |
 | --- | --- |
-| [<img src="docs/screenshots/marks.jpg" alt="Marks results with assessment search, course filter, and CSV export" width="620">](docs/screenshots/marks.jpg) | [<img src="docs/screenshots/sign-in.jpg" alt="Amrita pink sign-in page with a white form and empty credentials" width="340">](docs/screenshots/sign-in.jpg) |
+| [<img src="docs/screenshots/marks.jpg" alt="Marks results in Ocean Dark with search, course filter, and CSV export" width="620">](docs/screenshots/marks.jpg) | [<img src="docs/screenshots/sign-in.jpg" alt="Sign-in in Amrita Light with empty form fields" width="340">](docs/screenshots/sign-in.jpg) |
 | Filter by assessment or course, then export the current view. | Use the familiar AUMS sign-in form with the refreshed theme. |
 
-*The dashboard and sign-in are from AUMS. The welcome name is masked, and the marks preview uses sample results.*
+*Previews use sample portal data.*
+
+## Appearance
+
+Open **AUMS Modernizer** from your browser toolbar. Choose **Amrita**, **Ocean**, **Forest**, or **Slate** and set the mode to **Light**, **Dark**, or **System**. System follows your device setting. The selection applies to open AUMS tabs and stays in your browser. Turn off **Modern layout** in the same popup to restore the original portal appearance.
 
 ## Installation
 
@@ -61,13 +65,17 @@ The Firefox ZIP is unsigned. Load it again after restarting Firefox. Permanent i
 | **Find course sections** | Open a course or its Resources page to see available section links. A nested page without a section menu links back to the course home when the course is identifiable. |
 | **Download course materials** | Open **Resources**, search filenames, then choose **Download selected** or **Download all files**. |
 | **Read and export results** | Open a supported marks, grades, or registration report. Search the results or download the current view as CSV. Published marks also has a course filter. |
-| **Switch layouts** | Open **AUMS Modernizer** from your browser’s extension menu to toggle the redesign. |
+| **Switch layouts** | Use the extension popup to change the theme, mode, or layout. |
 
 **Download all files** covers downloadable files listed in the open folder, including rows hidden by the filename search. Open subfolders to download their contents. Bulk downloads use your signed-in session and your browser’s download settings.
 
 ## Scope and privacy
 
-AUMS Modernizer targets `aumscb.amrita.edu`, including supported Coimbatore AUMS and Sakai pages. The university continues to handle authentication, forms, and student records. The extension stores your layout preference locally and uses the Downloads permission when you choose a bulk download action. The separate attendance portal and other campus deployments are outside this build’s scope.
+AUMS Modernizer targets `aumscb.amrita.edu`, including supported Coimbatore AUMS and Sakai pages. The university continues to handle authentication, forms, and student records. The extension stores appearance preferences locally and uses the Downloads permission when you choose a bulk download action. The separate attendance portal and other campus deployments are outside this build’s scope.
+
+## Build from source
+
+From the repository root, run `python tools/build-release.py --output dist` to create the Chrome and unsigned Firefox ZIPs.
 
 ## Credits
 
