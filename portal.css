@@ -53,6 +53,15 @@ html[data-aums-modernizer="shell"] iframe#maincontentframe {
   border: 0;
 }
 
+/* Keep overflow reachable inside the portal's fixed-size content frames. */
+html[data-aums-scroll-content] {
+  overflow-y: auto !important;
+}
+
+html[data-aums-scroll-content] body {
+  overflow-y: visible !important;
+}
+
 html[data-aums-modernizer] :is(.Mrphs-sitesNav, #topnav) {
   background-color: var(--aum-canvas) !important;
 }

@@ -15,6 +15,8 @@
   const sitePath = /^\/portal\/site\/((?!~|%7e)[^/]+)(?:\/|$)/i;
   const replacedLabels = new Map();
   const sidebarControls = new Map();
+  const contentFrames = 'iframe#maincontentframe, iframe#Iframe1, iframe#sakaiframeId, iframe.portletMainIframe';
+  const scrollingDefaults = new Map();
   let enabled;
   let finder;
   let sections;
@@ -530,6 +532,11 @@
 
   function restore() {
     delete root.dataset.aumsModernizer;
+    delete root.dataset.aumsScrollContent;
+    for (const [frame, original] of scrollingDefaults) {
+      if (frame.getAttribute('scrolling') === 'auto') frame.setAttribute('scrolling', original);
+    }
+    scrollingDefaults.clear();
     removeFinder();
     removeSections();
     globalThis.AumsResources?.restore();
@@ -547,6 +554,20 @@
     for (const table of document.querySelectorAll('.aums-modernizer-table')) table.classList.remove('aums-modernizer-table');
   }
 
+  function allowContentScrolling(type) {
+    for (const frame of scrollingDefaults.keys()) {
+      if (!frame.isConnected) scrollingDefaults.delete(frame);
+    }
+    for (const frame of document.querySelectorAll(contentFrames)) {
+      const original = frame.getAttribute('scrolling');
+      if (original?.toLowerCase() !== 'no') continue;
+      if (!scrollingDefaults.has(frame)) scrollingDefaults.set(frame, original);
+      frame.setAttribute('scrolling', 'auto');
+    }
+    root.toggleAttribute('data-aums-scroll-content', window !== window.top &&
+      !['shell', 'legacy-shell'].includes(type));
+  }
+
   function render() {
     const path = location.pathname.replace(/\/$/, '');
     const type = enabled ? pageType(path) : '';
@@ -556,6 +577,7 @@
     }
     if (root.dataset.aumsModernizer && root.dataset.aumsModernizer !== type) restore();
     root.dataset.aumsModernizer = type;
+    allowContentScrolling(type);
     if (type === 'shell') {
       updateSidebar();
       updateLogo();
@@ -591,6 +613,7 @@
     if (type === 'course' || type === 'resources') targets.push('.Mrphs-toolsNav__menu', '#toolMenu', '#toolMenuWrap');
     if (type === 'resources') targets.push('form#showForm');
     if (type === 'report') targets.push('#ir-generated-fieldset');
+    if (document.querySelector(contentFrames)) targets.push(contentFrames);
     if (!targets.length) return;
     const nodes = [...document.querySelectorAll(targets.join(','))];
     observer ??= new MutationObserver((changes) => {
@@ -601,7 +624,7 @@
     for (const parent of parents) observer.observe(parent, { childList: true });
     for (const node of nodes) {
       observer.observe(node, { subtree: true, childList: true, characterData: true,
-        attributes: true, attributeFilter: ['href', 'title', 'hidden', 'aria-hidden', 'value'] });
+        attributes: true, attributeFilter: ['href', 'title', 'hidden', 'aria-hidden', 'value', 'scrolling'] });
     }
   }
 
