@@ -97,6 +97,11 @@
     return parent.origin === location.origin && parent.pathname === shellPath;
   }
 
+  function capturedLegacyBanner() {
+    const banner = document.querySelector('#north');
+    return banner?.querySelector('#top_icons #top_home') && document.getElementById('menumaindiv') ? banner : null;
+  }
+
   function pageType(path) {
     if (!path.startsWith('/aums/Jsp/') && !['/portal', '/index.jsp'].includes(path) && !path.startsWith('/portal/')) return '';
     if (/(?:profile|password|account|\/logout|\/login|\/site\/(?:~|%7e))/i.test(path) ||
@@ -104,6 +109,7 @@
     if (document.querySelector('input[type="password"]')) return '';
     if ((path === '/index.jsp' && document.querySelector('iframe#sakaiframeId')) ||
         (path === staffHomePath && document.querySelector('iframe#Iframe1'))) return 'wrapper';
+    if (inShellFrame(path) && capturedLegacyBanner()) return 'legacy-shell';
     if (path === shellPath && document.querySelector('.page-header') &&
         document.querySelector('.page-sidebar-menu') && document.querySelector('iframe#maincontentframe')) {
       return 'shell';
@@ -373,7 +379,7 @@
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    const home = document.querySelector('#top_home > a:not([data-toggle="dropdown"])');
+    const home = document.querySelector('#top_home > a:not([data-toggle="dropdown"]), #north #top_home[onclick]');
     if (home && home !== event.currentTarget) home.click();
     else window.top.location.assign(homePath);
   }
@@ -407,7 +413,48 @@
     legacyHeader = undefined;
   }
 
+  function updateCapturedLegacyHeader(banner) {
+    const navigation = document.getElementById('menumaindiv');
+    const brandCell = banner.querySelector('table > tbody > tr > td:first-child');
+    if (!brandCell) return false;
+    if (legacyHeader?.banner === banner && legacyHeader.nav === navigation) return true;
+    removeLegacyHeader();
+
+    const controls = element('div', 'aums-modernizer-captured-brand');
+    const logo = element('a', '', 'AUMS');
+    logo.href = homePath;
+    logo.target = '_top';
+    logo.setAttribute('aria-label', 'AUMS home');
+    logo.addEventListener('click', openHomeFromLogo, true);
+    controls.append(logo);
+    brandCell.prepend(controls);
+    const marked = [[banner, 'aums-modernizer-captured-banner'],
+      [brandCell, 'aums-modernizer-captured-brand-cell'], [navigation, 'aums-modernizer-captured-nav']];
+    const labels = [];
+    const actions = {
+      top_message: 'Messages', top_home: 'Home', top_imgChatBtn: 'Classes', top_userprofile: 'Profile',
+      top_location: 'Campus', top_password: 'Password', top_aboutus: 'About', top_logout: 'Sign out'
+    };
+    for (const [id, title] of Object.entries(actions)) {
+      const icon = banner.querySelector('#top_icons img#' + id);
+      if (!icon) continue;
+      const button = element('button', 'aums-modernizer-captured-action', title);
+      button.type = 'button';
+      button.addEventListener('click', () => icon.click());
+      icon.after(button);
+      labels.push(button);
+      marked.push([icon, 'aums-modernizer-captured-icon']);
+    }
+    for (const [node, className] of marked) node.classList.add(className);
+    document.documentElement.classList.add('aums-modernizer-captured-shell');
+    marked.push([document.documentElement, 'aums-modernizer-captured-shell']);
+    legacyHeader = { nav: navigation, banner, marked, labels, controls };
+    return true;
+  }
+
   function updateLegacyHeader() {
+    const captured = capturedLegacyBanner();
+    if (captured && updateCapturedLegacyHeader(captured)) return;
     const bands = legacyShellBands();
     const nav = bands.nav || findLegacyNav();
     const banner = bands.banner || findLegacyBanner(nav);

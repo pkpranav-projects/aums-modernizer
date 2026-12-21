@@ -1210,3 +1210,143 @@ html[data-aums-modernizer][data-aums-mode="dark"] :is(.fc, .Mrphs-sakai-schedule
   color: var(--aum-muted) !important;
   opacity: 1;
 }
+
+/* Coimbatore's DHTMLX shell has a fixed 32px toolbar and an independent menu. */
+html.aums-modernizer-captured-shell,
+html.aums-modernizer-captured-shell body {
+  background: var(--aum-canvas) !important;
+}
+
+html.aums-modernizer-captured-shell :is(#north, #north > table, #north > table > tbody > tr > td) {
+  background: var(--aum-dark) !important;
+  color: var(--aum-header-ink) !important;
+  border: 0 !important;
+}
+
+html.aums-modernizer-captured-shell .aums-modernizer-captured-brand-cell > img {
+  display: none !important;
+}
+
+html.aums-modernizer-captured-shell .aums-modernizer-captured-brand {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding-inline: 12px;
+}
+
+html.aums-modernizer-captured-shell .aums-modernizer-captured-brand a {
+  padding: 3px 7px;
+  border-radius: 5px;
+  color: var(--aum-header-ink) !important;
+  font: 700 15px/1.3 var(--aum-ui);
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+
+html.aums-modernizer-captured-shell :is(#setLoginUserName, #setLoginUserName *) {
+  color: var(--aum-header-ink) !important;
+  font-family: var(--aum-ui);
+}
+
+html.aums-modernizer-captured-shell #viewphoto {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+html.aums-modernizer-captured-shell #top_icons {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 4px;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+  max-width: 72%;
+}
+
+html.aums-modernizer-captured-shell .aums-modernizer-captured-icon {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+}
+
+html.aums-modernizer-captured-shell
+  .aums-modernizer-captured-icon:is([hidden], [style*="display: none" i], [style*="display:none" i]) + button {
+  display: none;
+}
+
+html.aums-modernizer-captured-shell .aums-modernizer-captured-action {
+  flex: none;
+  height: 24px;
+  padding: 2px 7px;
+  border: 1px solid var(--aum-header-hover);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--aum-header-ink);
+  font: 600 11px/1.2 var(--aum-ui);
+  cursor: pointer;
+}
+
+html.aums-modernizer-captured-shell
+  :is(.aums-modernizer-captured-action, .aums-modernizer-captured-brand a):is(:hover, :focus-visible) {
+  background: var(--aum-header-hover);
+}
+
+html.aums-modernizer-captured-shell
+  :is(.aums-modernizer-captured-action, .aums-modernizer-captured-brand a):focus-visible {
+  outline: 2px solid var(--aum-header-ink) !important;
+  outline-offset: -2px;
+}
+
+html.aums-modernizer-captured-shell :is(#menumaindiv, #menuObj, #mydiv, #menuObj [class*="Middle" i]) {
+  background: var(--aum-paper) !important;
+  border-color: transparent !important;
+  color: var(--aum-ink) !important;
+}
+
+html.aums-modernizer-captured-shell #menuObj [class*="TopLevel_Item"] {
+  border: 0 !important;
+  border-radius: 4px;
+  background: transparent !important;
+  color: var(--aum-ink) !important;
+  font: 600 12px/20px var(--aum-ui) !important;
+  padding-inline: 8px !important;
+}
+
+html.aums-modernizer-captured-shell #menuObj [class*="TopLevel_Item"] :is(a, span, div, font) {
+  color: inherit !important;
+}
+
+html.aums-modernizer-captured-shell #menuObj [class*="TopLevel_Item"]:is(:hover, :focus-within, [class$="_Selected"]) {
+  background: var(--aum-tint) !important;
+  color: var(--aum-accent) !important;
+}
+
+html.aums-modernizer-captured-shell #menuObj [class$="_Disabled"] {
+  color: var(--aum-muted) !important;
+}
+
+html.aums-modernizer-captured-shell [class*="SubLevelArea"] {
+  background: var(--aum-paper) !important;
+  border-color: var(--aum-rule) !important;
+  color: var(--aum-ink) !important;
+}
+
+html.aums-modernizer-captured-shell [class*="SubLevelArea"] :is(table, tr, td) {
+  background: transparent !important;
+  border-color: var(--aum-rule) !important;
+  color: var(--aum-ink) !important;
+}
+
+html.aums-modernizer-captured-shell [class*="SubLevelArea"] :is(tr:hover > td, [class*="Selected"] > td) {
+  background: var(--aum-tint) !important;
+}
+
+html.aums-modernizer-captured-shell :is(.ui-layout-center, .outer-center, #mainDiv, iframe#maincontentframe) {
+  background: var(--aum-canvas) !important;
+  border-color: var(--aum-rule) !important;
+}
