@@ -3,6 +3,10 @@
 
   const tables = new Map();
   const text = (node) => node.textContent.replace(/\s+/g, ' ').trim();
+  const nativeHidden = (node) => node.matches('[hidden], .hidden, [aria-hidden="true"]') ||
+    node.style.display === 'none' || node.style.visibility === 'hidden';
+  const visibleCells = (row) => Array.from(row.cells)
+    .filter((cell) => !nativeHidden(cell) && !cell.classList.contains('aums-modernizer-column-filtered'));
 
   function create(tag, className, label) {
     const node = document.createElement(tag);
@@ -13,8 +17,8 @@
 
   function headerRow(table, required) {
     return Array.from(table.rows).slice(0, 5).find((row) => {
-      const labels = Array.from(row.cells, text);
-      return required.every((name) => labels.includes(name));
+      const labels = Array.from(row.cells, (cell) => text(cell).toLowerCase());
+      return required.every((name) => labels.includes(name.toLowerCase()));
     });
   }
 
@@ -25,9 +29,8 @@
       return '"' + safe.replaceAll('"', '""') + '"';
     };
     const rows = Array.from(table.rows).slice(header.rowIndex)
-      .filter((row) => !row.classList.contains('aums-modernizer-row-filtered'));
-    const csv = rows.map((row) => Array.from(row.cells)
-      .filter((cell) => !cell.classList.contains('aums-modernizer-column-filtered')).map(escape).join(',')).join('\r\n');
+      .filter((row) => !nativeHidden(row) && !row.classList.contains('aums-modernizer-row-filtered'));
+    const csv = rows.map((row) => visibleCells(row).map(escape).join(',')).join('\r\n');
     const url = URL.createObjectURL(new Blob(['\uFEFF' + csv],
       { type: 'text/csv;charset=utf-8' }));
     const link = document.createElement('a');
@@ -50,16 +53,30 @@
   function filter(state) {
     const words = state.search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     let count = 0;
-    for (const [row, value] of state.rows) {
-      const show = words.every((word) => value.includes(word));
+    let available = 0;
+    for (const row of state.rows) {
+      const hidden = nativeHidden(row);
+      if (!hidden) available++;
+      const value = words.length ? visibleCells(row).map(text).join(' ').toLowerCase() : '';
+      const show = !hidden && words.every((word) => value.includes(word));
       row.classList.toggle('aums-modernizer-row-filtered', !show);
       if (show) count++;
     }
-    const label = count + ' of ' + state.rows.length + ' rows';
+    const label = count + ' of ' + available + ' rows';
     if (state.count.textContent !== label) state.count.textContent = label;
+    state.download.disabled = count === 0;
   }
 
-  function decorate(table, header) {
+  function columnOptions(table, header) {
+    const columns = new Map(Array.from(header.cells)
+      .map((cell, index) => [String(index), text(cell)])
+      .filter(([, value]) => /^\d{2}[A-Z]{2,6}\d{3,4}[A-Z]?$/i.test(value)));
+    return columns.size > 1 && Array.from(table.rows).every((row) =>
+      row.cells.length === header.cells.length && Array.from(row.cells).every((cell) => cell.colSpan === 1 && cell.rowSpan === 1))
+      ? columns : new Map();
+  }
+
+  function decorate(table, header, columns) {
     const item = table.closest('.grid-stack-item');
     const grid = item?.parentElement;
     const reflow = grid?.matches('#generated-grid.grid-stack');
@@ -73,14 +90,10 @@
     count.setAttribute('role', 'status');
     const download = create('button', 'aums-modernizer-report-export', 'Download CSV');
     download.type = 'button';
-    download.title = 'Download the rows currently shown';
+    download.title = 'Download the rows and course columns currently shown';
     bar.append(title, search);
-    const columns = new Map(Array.from(header.cells)
-      .map((cell, index) => [String(index), text(cell)])
-      .filter(([, value]) => /^\d{2}[A-Z]{2,6}\d{3,4}[A-Z]?$/.test(value)));
     let course;
-    if (columns.size > 1 && Array.from(table.rows).every((row) =>
-      row.cells.length === header.cells.length && Array.from(row.cells).every((cell) => cell.colSpan === 1 && cell.rowSpan === 1))) {
+    if (columns.size) {
       course = create('select', 'aums-modernizer-report-course');
       course.setAttribute('aria-label', 'Course column');
       course.add(new Option('All courses', ''));
@@ -104,7 +117,7 @@
   }
 
   function remove(table, state) {
-    for (const [row] of state.rows) row.classList.remove('aums-modernizer-row-filtered');
+    for (const row of state.rows) row.classList.remove('aums-modernizer-row-filtered');
     for (const cell of table.querySelectorAll('.aums-modernizer-np, .aums-modernizer-column-filtered')) {
       cell.classList.remove('aums-modernizer-np', 'aums-modernizer-column-filtered');
     }
@@ -130,23 +143,36 @@
       if (!header) continue;
       active.add(table);
       let state = tables.get(table);
-      if (state && state.header !== header) {
+      const columns = columnOptions(table, header);
+      const signature = JSON.stringify([...columns]);
+      const search = state?.search.value ?? '';
+      const courseCode = state?.columns.get(state.course?.value);
+      if (state && (state.header !== header || state.signature !== signature ||
+          table.parentElement !== state.region || !state.bar.isConnected)) {
         remove(table, state);
         state = undefined;
       }
       if (!state) {
-        state = decorate(table, header);
+        state = decorate(table, header, columns);
+        state.signature = signature;
+        state.search.value = search;
+        if (state.course && courseCode) {
+          state.course.value = [...columns].find(([, code]) => code === courseCode)?.[0] ?? '';
+        }
         tables.set(table, state);
         state.search.addEventListener('input', () => filter(state));
-        state.course?.addEventListener('change', () => filterColumns(table, state));
+        state.course?.addEventListener('change', () => {
+          filterColumns(table, state);
+          filter(state);
+        });
         state.download.addEventListener('click', () => exportCsv(table, header));
       }
       state.rows = Array.from(table.rows).slice(header.rowIndex + 1).map((row) => {
         for (const cell of row.cells) cell.classList.toggle('aums-modernizer-np', text(cell) === 'NP');
-        return [row, text(row).toLowerCase()];
+        return row;
       });
-      filter(state);
       if (state.course?.value) filterColumns(table, state);
+      filter(state);
     }
     for (const [table, state] of tables) if (!active.has(table)) remove(table, state);
   }

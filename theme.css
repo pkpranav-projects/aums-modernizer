@@ -642,8 +642,12 @@ html[data-aums-modernizer="report"] :is(.aums-modernizer-report-export, .aums-mo
   font: 600 13px/1.3 var(--aum-ui);
 }
 
-html[data-aums-modernizer="report"] .aums-modernizer-report-export:hover {
+html[data-aums-modernizer="report"] .aums-modernizer-report-export:not(:disabled):hover {
   background: var(--aum-hover);
+}
+
+html[data-aums-modernizer="report"] .aums-modernizer-report-export:disabled {
+  opacity: .55;
 }
 
 html[data-aums-modernizer="report"] .aums-modernizer-table-region {

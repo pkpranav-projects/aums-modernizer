@@ -63,7 +63,7 @@ The Firefox ZIP is unsigned. Load it again after restarting Firefox. Permanent i
 | **Find a course** | Search Pinned courses by name or code. Click the Amrita logo to return to the dashboard. |
 | **Make room for your work** | Expand or collapse the Main/LMS sidebar with its menu button. |
 | **Find course sections** | Open a course or its Resources page to see available section links. A nested page without a section menu links back to the course home when the course is identifiable. |
-| **Download course materials** | Open **Resources**, search filenames, then choose **Download selected** or **Download all files**. |
+| **Download course materials** | Open **Resources**, search filenames, and use **Select shown** to select the matching files. Use **Clear selection** to start over or **Download all files** for the whole listing. |
 | **Read and export results** | Open a supported marks, grades, or registration report. Search the results or download the current view as CSV. Published marks also has a course filter. |
 | **Switch layouts** | Use the extension popup to change the theme, mode, or layout. |
 

@@ -167,7 +167,7 @@
   }
 
   function updateCourses() {
-    const entries = [];
+    const entries = new Map();
     const active = new Set();
     for (const link of document.querySelectorAll(courseSelector)) {
       const course = courseDetails(link);
@@ -185,12 +185,12 @@
         replacedLabels.set(link, label);
       }
       const item = link.closest('#topnav > li');
-      if (item) entries.push({ item, searchable: course.searchable });
+      if (item) entries.set(item, [entries.get(item), course.searchable].filter(Boolean).join(' '));
     }
     for (const [link, label] of replacedLabels) {
       if (!active.has(link)) restoreLabel(link, label);
     }
-    return entries;
+    return [...entries].map(([item, searchable]) => ({ item, searchable }));
   }
 
   function restoreLabel(link, label) {
@@ -213,13 +213,15 @@
       removeFinder();
       return;
     }
-    if (finder?.nav !== nav) {
+    if (finder?.nav !== nav || finder.host !== nav.parentElement || !finder.panel.isConnected) {
+      const query = finder?.nav === nav ? finder.input.value : '';
       removeFinder();
       const panel = element('div', 'aums-modernizer-finder');
       const heading = element('h2', 'aums-modernizer-finder-heading', 'Pinned courses');
       const summary = element('div', 'aums-modernizer-finder-summary');
       const input = element('input', 'aums-modernizer-search');
       input.type = 'search';
+      input.value = query;
       input.placeholder = 'Search by name or code';
       input.setAttribute('aria-label', 'Search pinned courses by name or code');
       const status = element('span', 'aums-modernizer-count');
@@ -617,14 +619,25 @@
     if (!targets.length) return;
     const nodes = [...document.querySelectorAll(targets.join(','))];
     observer ??= new MutationObserver((changes) => {
-      if (changes.some(({ target }) => !target.parentElement?.closest('.aums-modernizer-report-bar') &&
-          !target.closest?.('.aums-modernizer-report-bar, .aums-modernizer-resource-bar, .aums-modernizer-course-sections'))) schedule();
+      if (changes.some(({ target, attributeName, oldValue }) => {
+        const node = target.nodeType === Node.ELEMENT_NODE ? target : target.parentElement;
+        if (node?.closest('.aums-modernizer-report-bar, .aums-modernizer-resource-bar, .aums-modernizer-course-sections, .aums-modernizer-finder')) return false;
+        if (attributeName === 'style') {
+          const visibilityStyles = (value) => (value || '').match(/(?:^|;)\s*(?:display|visibility)\s*:[^;]*/gi)?.join(';') || '';
+          return visibilityStyles(oldValue) !== visibilityStyles(target.getAttribute('style'));
+        }
+        if (attributeName !== 'class') return true;
+        const nativeClasses = (value) => (value || '').split(/\s+/)
+          .filter((name) => !name.startsWith('aums-modernizer-')).join(' ').trim();
+        return nativeClasses(oldValue) !== nativeClasses(target.getAttribute('class'));
+      })) schedule();
     });
     const parents = new Set(nodes.map((node) => node.parentElement));
     for (const parent of parents) observer.observe(parent, { childList: true });
     for (const node of nodes) {
       observer.observe(node, { subtree: true, childList: true, characterData: true,
-        attributes: true, attributeFilter: ['href', 'title', 'hidden', 'aria-hidden', 'value', 'scrolling'] });
+        attributes: true, attributeOldValue: true,
+        attributeFilter: ['class', 'style', 'href', 'title', 'hidden', 'aria-hidden', 'value', 'scrolling'] });
     }
   }
 

@@ -27,23 +27,37 @@
     const terms = state.search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const files = new Set();
     const selected = new Set();
+    const visibleFiles = new Set();
     let shown = 0;
     for (const [row, item] of state.rows) {
       const match = terms.every((term) => item.name.toLowerCase().includes(term));
       row.classList.toggle('aums-modernizer-resource-filtered', !match);
-      if (match) shown += 1;
+      if (match && !item.hidden) shown += 1;
       if (item.url) files.add(item.url);
+      if (match && item.url) visibleFiles.add(item.url);
       if (item.check?.checked) selected.add(item.url);
     }
     state.files = [...files];
     state.selected = [...selected];
-    const count = terms.length ? `${shown} of ${state.rows.size} items` :
+    state.visibleFiles = visibleFiles;
+    const available = [...state.rows.values()].filter((item) => !item.hidden).length;
+    const count = terms.length ? `${shown} of ${available} items` :
       `${state.files.length} downloadable ${state.files.length === 1 ? 'file' : 'files'}`;
     if (state.count.textContent !== count) state.count.textContent = count;
     const selectedLabel = selected.size ? `Download selected (${selected.size})` : 'Download selected';
     if (state.selectedButton.textContent !== selectedLabel) state.selectedButton.textContent = selectedLabel;
     state.allButton.disabled = state.busy || !files.size;
     state.selectedButton.disabled = state.busy || !selected.size;
+    state.selectShown.disabled = state.busy || ![...visibleFiles].some((url) => !selected.has(url));
+    state.clearSelection.disabled = state.busy || !selected.size;
+    state.empty.hidden = !terms.length || shown > 0;
+  }
+
+  function setSelection(state, selectShown) {
+    for (const item of state.rows.values()) {
+      if (item.check && (!selectShown || state.visibleFiles.has(item.url))) item.check.checked = selectShown;
+    }
+    refresh(state);
   }
 
   async function download(state, urls) {
@@ -65,8 +79,8 @@
       // Show any partial result even if the extension was reloaded during the request.
     } finally {
       state.busy = false;
-      refresh(state);
       if (controls === state) {
+        refresh(state);
         state.status.textContent = started === urls.length
           ? `${started} ${started === 1 ? 'download' : 'downloads'} started. Check your browser’s downloads.`
           : `Started ${started} of ${urls.length} downloads. Open the original file links for anything missing.`;
@@ -82,19 +96,26 @@
     search.type = 'search';
     search.placeholder = 'Search resources';
     const count = add('span', 'aums-modernizer-count');
+    count.setAttribute('role', 'status');
     const actions = add('div', 'aums-modernizer-resource-actions');
     const allButton = add('button', 'aums-modernizer-button is-primary', 'Download all files');
     const selectedButton = add('button', 'aums-modernizer-button', 'Download selected');
-    allButton.type = selectedButton.type = 'button';
+    const selectShown = add('button', 'aums-modernizer-button', 'Select shown');
+    const clearSelection = add('button', 'aums-modernizer-button', 'Clear selection');
+    allButton.type = selectedButton.type = selectShown.type = clearSelection.type = 'button';
     allButton.title = 'Download files listed in this folder, including files hidden by search';
     const status = add('p', 'aums-modernizer-download-status');
     status.setAttribute('role', 'status');
+    const empty = add('p', 'aums-modernizer-download-status', 'No resources match your search.');
+    empty.hidden = true;
     label.append(search);
-    actions.append(count, selectedButton, allButton);
-    bar.append(label, actions, status);
+    actions.append(count, selectShown, clearSelection, selectedButton, allButton);
+    bar.append(label, actions, empty, status);
     table.before(bar);
-    const state = { table, folder, bar, search, count, allButton, selectedButton, status, rows: new Map() };
+    const state = { table, folder, bar, search, count, allButton, selectedButton, selectShown, clearSelection, empty, status, rows: new Map() };
     search.addEventListener('input', () => refresh(state));
+    selectShown.addEventListener('click', () => setSelection(state, true));
+    clearSelection.addEventListener('click', () => setSelection(state, false));
     allButton.addEventListener('click', (event) => {
       if (event.isTrusted) download(state, state.files);
     });
@@ -111,10 +132,11 @@
     const name = [...anchor.querySelectorAll('.resource-name')]
       .map((label) => label.textContent.trim()).find(Boolean);
     if (!name) return null;
-    const excluded = row.matches('.inactive, .hidden, [hidden], [aria-hidden="true"]') ||
-      anchor.closest('[hidden], [aria-hidden="true"]') || cell.querySelector('.fa-link, .fa-folder, .fa-folder-o') ||
+    const hidden = Boolean(anchor.closest('.hidden, [hidden], [aria-hidden="true"]')) ||
+      [row, cell, anchor].some((node) => node.style.display === 'none' || node.style.visibility === 'hidden');
+    const excluded = hidden || row.matches('.inactive') || cell.querySelector('.fa-link, .fa-folder, .fa-folder-o') ||
       /(?:web link|^folder$)/i.test(anchor.title);
-    return { name, anchor, url: excluded ? null : fileURL(anchor.href) };
+    return { name, anchor, hidden, url: excluded ? null : fileURL(anchor.href) };
   }
 
   function update() {
@@ -136,7 +158,8 @@
       if (!item) continue;
       current.add(row);
       const old = state.rows.get(row);
-      if (old?.anchor === item.anchor && old.name === item.name && old.url === item.url) continue;
+      if (old?.anchor === item.anchor && old.name === item.name && old.url === item.url &&
+          old.hidden === item.hidden && (!item.url || old.check?.isConnected)) continue;
       if (old) removeRow(row, old);
       if (item.url) {
         item.check = add('input', 'aums-modernizer-resource-check');

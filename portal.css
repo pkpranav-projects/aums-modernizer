@@ -359,12 +359,22 @@ html[data-aums-modernizer="resources"] .aums-modernizer-button:disabled {
   opacity: .55;
 }
 
+html[data-aums-modernizer="resources"] .aums-modernizer-button:not(:disabled, .is-primary):hover {
+  background-color: var(--aum-hover);
+  border-color: var(--aum-accent);
+}
+
+html[data-aums-modernizer="resources"] .aums-modernizer-button.is-primary:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--aum-action) 88%, var(--aum-ink));
+}
+
 html[data-aums-modernizer="resources"] .aums-modernizer-download-status {
   flex-basis: 100%;
   margin: 0;
+  color: var(--aum-muted);
 }
 
-html[data-aums-modernizer="resources"] .aums-modernizer-download-status:empty {
+html[data-aums-modernizer="resources"] .aums-modernizer-download-status:is(:empty, [hidden]) {
   display: none;
 }
 
@@ -387,6 +397,17 @@ html[data-aums-modernizer="resources"] .aums-modernizer-resource-filtered {
 
   html[data-aums-modernizer] .aums-modernizer-table :is(th, td) {
     padding-inline: 8px;
+  }
+
+  html[data-aums-modernizer="resources"] .aums-modernizer-resource-search-label,
+  html[data-aums-modernizer="resources"] .aums-modernizer-resource-actions,
+  html[data-aums-modernizer="resources"] .aums-modernizer-resource-search-label .aums-modernizer-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  html[data-aums-modernizer="resources"] .aums-modernizer-resource-actions .aums-modernizer-count {
+    flex-basis: 100%;
   }
 }
 
